@@ -1177,7 +1177,7 @@ class VoxViewModel(application: Application) : AndroidViewModel(application) {
     fun copyTextToClipboard(text: String) {
         if (text.isBlank()) return
         val cm = getApplication<Application>().getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-        cm.setPrimaryClip(ClipData.newPlainText("Vox Transcript", text))
+        cm.setPrimaryClip(ClipData.newPlainText("Yaz Transcript", text))
         if (android.os.Build.VERSION.SDK_INT < android.os.Build.VERSION_CODES.TIRAMISU) {
             showToast("Copied to clipboard")
         }

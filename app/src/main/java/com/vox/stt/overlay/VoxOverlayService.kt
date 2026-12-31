@@ -429,7 +429,7 @@ class VoxOverlayService : Service() {
             PendingIntent.FLAG_IMMUTABLE
         )
         val notif = Notification.Builder(this, CHANNEL_ID)
-            .setContentTitle("Vox Voice")
+            .setContentTitle("Yaz")
             .setContentText("Tap floating mic to dictate anywhere")
             .setSmallIcon(R.drawable.ic_launcher)
             .setContentIntent(openIntent)
@@ -450,7 +450,7 @@ class VoxOverlayService : Service() {
         val nm = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
         val ch = NotificationChannel(
             CHANNEL_ID,
-            "Vox Voice",
+            "Yaz",
             NotificationManager.IMPORTANCE_MIN
         ).apply { setShowBadge(false) }
         nm.createNotificationChannel(ch)
@@ -1253,7 +1253,7 @@ class VoxOverlayService : Service() {
 
     private fun insertTextCleanly(text: String) {
         val cm = getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-        cm.setPrimaryClip(ClipData.newPlainText("Vox", text))
+        cm.setPrimaryClip(ClipData.newPlainText("Yaz", text))
 
         val inserted = VoxAccessibilityService.insertTextIntoFocusedField(text)
         if (!inserted) {

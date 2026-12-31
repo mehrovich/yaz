@@ -1,4 +1,4 @@
-# Vox STT
+# Yaz
 
 Fast, privacy-first **Persian & English Speech-to-Text** for Android — with a floating voice button that appears only when a text input is focused, powered by Telegram's **TinyASR** (34 MB offline streaming), **Whisper**, **FastConformer**, and optional **Live / Gemini / Groq** engines.
 
@@ -20,8 +20,8 @@ Fast, privacy-first **Persian & English Speech-to-Text** for Android — with a 
 1. Install **Android SDK** (API 35) and **JDK 17**.
 2. Clone the repository:
    ```bash
-   git clone https://github.com/sillvrman/vox-stt.git
-   cd vox-stt
+   git clone https://github.com/sillvrman/yaz.git
+   cd yaz
    ```
 3. Build a debug or release APK (falls back to debug signing if `keystore.properties` is not present):
    ```bash

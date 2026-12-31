@@ -5,7 +5,7 @@ package com.vox.stt.data
  * Keep secrets (keystore passwords, personal API keys) out of this file.
  */
 object AppConfig {
-    const val GITHUB_REPO = "sillvrman/vox-stt"
+    const val GITHUB_REPO = "sillvrman/yaz"
     const val GITHUB_URL = "https://github.com/$GITHUB_REPO"
     const val GITHUB_RELEASES_API = "https://api.github.com/repos/$GITHUB_REPO/releases/latest"
 

@@ -52,7 +52,7 @@ class Analytics(context: Context) {
                         put("osVersion", Build.VERSION.RELEASE ?: "")
                         put("locale", localeTag)
                         put("appVersion", appVersion)
-                        put("sdkVersion", "vox-aptabase/1.0")
+                        put("sdkVersion", "yaz-aptabase/1.0")
                     })
                     if (props.isNotEmpty()) {
                         put("props", JSONObject().apply {

@@ -23,7 +23,7 @@ object UpdateChecker {
                 connectTimeout = 8_000
                 readTimeout = 8_000
                 setRequestProperty("Accept", "application/vnd.github+json")
-                setRequestProperty("User-Agent", "Vox-STT/$currentVersion")
+                setRequestProperty("User-Agent", "Yaz/$currentVersion")
             }
             try {
                 if (conn.responseCode !in 200..299) {
