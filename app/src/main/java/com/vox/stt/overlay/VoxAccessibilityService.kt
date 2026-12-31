@@ -134,6 +134,7 @@ class VoxAccessibilityService : AccessibilityService() {
         return try {
             val pkg = focused.packageName?.toString().orEmpty()
             if (pkg == packageName) return false
+            if (pkg == "com.sec.android.app.launcher" || pkg == "com.google.android.apps.nexuslauncher") return false
             focused.isEditable
         } finally {
             @Suppress("DEPRECATION")

@@ -181,6 +181,7 @@ class VoxOverlayService : Service() {
     private var edgeBubbleView: FrameLayout? = null
     private var edgeBubbleParams: WindowManager.LayoutParams? = null
     private var edgePillView: FrameLayout? = null
+    private val trackedBubbleViews = LinkedHashSet<View>()
     private var isHidingEdge = false
 
     private var sheetView: View? = null
@@ -460,32 +461,25 @@ class VoxOverlayService : Service() {
 
     private fun showEdgeBubble() {
         val existing = edgeBubbleView
-        if (existing != null) {
-            if (existing.isAttachedToWindow) {
-                // Cancel any in-flight hide animation so rapid focus flicker never drops the bubble!
-                if (isHidingEdge) {
-                    isHidingEdge = false
-                    existing.animate().cancel()
-                    existing.animate()
-                        .alpha(0.96f)
-                        .translationX(0f)
-                        .scaleX(1f)
-                        .scaleY(1f)
-                        .setDuration(160)
-                        .setInterpolator(OvershootInterpolator(1.1f))
-                        .start()
-                }
-                isBubbleShowing = true
-                return
-            } else {
-                // Detached by system — clean up and recreate cleanly
-                edgeBubbleView = null
-                edgeBubbleParams = null
-                edgePillView = null
+        if (existing != null && existing.isAttachedToWindow && trackedBubbleViews.size == 1) {
+            // Cancel any in-flight hide animation so rapid focus flicker never drops the bubble!
+            if (isHidingEdge) {
                 isHidingEdge = false
-                isBubbleShowing = false
+                existing.animate().cancel()
+                existing.animate()
+                    .alpha(0.96f)
+                    .translationX(0f)
+                    .scaleX(1f)
+                    .scaleY(1f)
+                    .setDuration(160)
+                    .setInterpolator(OvershootInterpolator(1.1f))
+                    .start()
             }
+            isBubbleShowing = true
+            return
         }
+        // Always purge any stale/detached/duplicate bubble windows before adding a new one!
+        removeEdgeBubbleImmediate()
 
         val p = resolvePalette().also { palette = it }
         val dm = resources.displayMetrics
@@ -647,6 +641,7 @@ class VoxOverlayService : Service() {
 
         try {
             windowManager.addView(container, params)
+            trackedBubbleViews.add(container)
             edgeBubbleView = container
             edgeBubbleParams = params
             edgePillView = circle
@@ -679,7 +674,16 @@ class VoxOverlayService : Service() {
     }
 
     private fun hideEdgeBubbleAnimated() {
-        val view = edgeBubbleView ?: return
+        val view = edgeBubbleView
+        if (view == null) {
+            // Still sweep any orphaned bubble views just in case
+            removeEdgeBubbleImmediate()
+            if (!isExpanded && !isHoldToTalk && !isPinnedAlways) {
+                stopForeground(STOP_FOREGROUND_REMOVE)
+                stopSelf()
+            }
+            return
+        }
         if (isHidingEdge) return
         isHidingEdge = true
         isBubbleShowing = false
@@ -691,10 +695,14 @@ class VoxOverlayService : Service() {
             .scaleX(0.75f)
             .scaleY(0.75f)
             .translationX(if (onRight) 36f * dp else -36f * dp)
-            .setDuration(160)
+            .setDuration(140)
             .withEndAction {
                 if (isHidingEdge) {
                     removeEdgeBubbleImmediate()
+                    if (!isExpanded && !isHoldToTalk && !isPinnedAlways) {
+                        stopForeground(STOP_FOREGROUND_REMOVE)
+                        stopSelf()
+                    }
                 }
             }
             .start()
@@ -702,7 +710,13 @@ class VoxOverlayService : Service() {
 
     private fun removeEdgeBubbleImmediate() {
         edgeBubbleView?.animate()?.cancel()
-        edgeBubbleView?.let { runCatching { windowManager.removeView(it) } }
+        val toRemove = ArrayList(trackedBubbleViews)
+        trackedBubbleViews.clear()
+        edgeBubbleView?.let { if (!toRemove.contains(it)) toRemove.add(it) }
+        for (v in toRemove) {
+            v.animate().cancel()
+            runCatching { windowManager.removeViewImmediate(v) }
+        }
         edgeBubbleView = null
         edgeBubbleParams = null
         edgePillView = null
