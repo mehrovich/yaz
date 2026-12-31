@@ -136,6 +136,9 @@ class VoxAccessibilityService : AccessibilityService() {
             sendOverlayAction(VoxOverlayService.ACTION_HIDE_IF_COLLAPSED, foreground = false)
         }
     }
+    private val recheckRunnable = Runnable {
+        evaluateInputState(force = false)
+    }
 
     override fun onServiceConnected() {
         super.onServiceConnected()
@@ -146,12 +149,19 @@ class VoxAccessibilityService : AccessibilityService() {
 
     override fun onAccessibilityEvent(event: AccessibilityEvent?) {
         evaluateInputState(force = false)
+        if (event?.eventType == AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED ||
+            event?.eventType == AccessibilityEvent.TYPE_WINDOWS_CHANGED
+        ) {
+            handler.removeCallbacks(recheckRunnable)
+            handler.postDelayed(recheckRunnable, 250L)
+        }
     }
 
     override fun onInterrupt() {}
 
     override fun onDestroy() {
         handler.removeCallbacks(hideRunnable)
+        handler.removeCallbacks(recheckRunnable)
         isInputActiveNow = false
         instanceRef = null
         _isRunningFlow.value = false
@@ -204,8 +214,13 @@ class VoxAccessibilityService : AccessibilityService() {
         return try {
             val pkg = focused.packageName?.toString().orEmpty()
             if (pkg == packageName) return false
-            if (pkg == "com.sec.android.app.launcher" || pkg == "com.google.android.apps.nexuslauncher") return false
-            focused.isEditable
+            if (pkg in setOf(
+                    "com.sec.android.app.launcher",
+                    "com.google.android.apps.nexuslauncher",
+                    "com.miui.home"
+                )
+            ) return false
+            focused.isEditable && focused.isVisibleToUser
         } finally {
             @Suppress("DEPRECATION")
             focused.recycle()
