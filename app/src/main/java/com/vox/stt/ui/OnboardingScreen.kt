@@ -155,8 +155,7 @@ fun OnboardingScreen(
                     hasMic,
                     !requiresNotif || hasNotif,
                     hasOverlay,
-                    hasBattery,
-                    hasA11y
+                    hasBattery
                 ).count { !it }
                 val allPermissionsGranted = pendingCount == 0
 
@@ -230,6 +229,53 @@ fun OnboardingScreen(
                         granted = hasA11y,
                         onClick = { ctx.startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)) }
                     )
+                    if (!hasA11y && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                        Column(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .clip(RoundedCornerShape(16.dp))
+                                .background(colors.primaryContainer.copy(alpha = 0.55f))
+                                .border(
+                                    width = 1.dp,
+                                    color = colors.primary.copy(alpha = 0.25f),
+                                    shape = RoundedCornerShape(16.dp)
+                                )
+                                .clickable {
+                                    ctx.startActivity(
+                                        Intent(
+                                            Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                                            Uri.parse("package:${ctx.packageName}")
+                                        )
+                                    )
+                                }
+                                .padding(horizontal = 14.dp, vertical = 12.dp)
+                        ) {
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.SpaceBetween
+                            ) {
+                                Text(
+                                    text = stringResource(R.string.perm_restricted_title),
+                                    style = MaterialTheme.typography.labelLarge,
+                                    color = colors.onPrimaryContainer,
+                                    modifier = Modifier.weight(1f)
+                                )
+                                Icon(
+                                    Icons.AutoMirrored.Rounded.KeyboardArrowRight,
+                                    contentDescription = null,
+                                    tint = colors.onPrimaryContainer,
+                                    modifier = Modifier.size(18.dp)
+                                )
+                            }
+                            Spacer(Modifier.height(4.dp))
+                            Text(
+                                text = stringResource(R.string.perm_restricted_guide),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = colors.onSurfaceVariant
+                            )
+                        }
+                    }
                 }
 
                 Spacer(Modifier.height(14.dp))
