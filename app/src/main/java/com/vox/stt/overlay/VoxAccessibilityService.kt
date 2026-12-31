@@ -221,7 +221,7 @@ class VoxAccessibilityService : AccessibilityService() {
                     "com.miui.home"
                 )
             ) return false
-            focused.isEditable && focused.isVisibleToUser
+            focused.isEditable && focused.isVisibleToUser && currentKeyboardHeightPx() > 0
         } finally {
             @Suppress("DEPRECATION")
             focused.recycle()
