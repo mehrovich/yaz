@@ -2,6 +2,7 @@ package com.vox.stt.data
 
 import android.content.Context
 import android.os.Build
+import com.vox.stt.BuildConfig
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -30,11 +31,16 @@ class Analytics(context: Context) {
     private val localeTag: String = Locale.getDefault().toLanguageTag()
 
     @Volatile
-    var enabled: Boolean = true
+    var enabled: Boolean = BuildConfig.ANALYTICS_ENABLED_DEFAULT
 
-    private val endpointUrl: String? = resolveEndpoint(AppConfig.APTABASE_APP_KEY)
+    private val endpointUrl: String? = if (BuildConfig.ANALYTICS_AVAILABLE) {
+        resolveEndpoint(AppConfig.APTABASE_APP_KEY)
+    } else {
+        null
+    }
 
     fun track(eventName: String, props: Map<String, Any> = emptyMap()) {
+        if (!BuildConfig.ANALYTICS_AVAILABLE) return
         val url = endpointUrl ?: return
         if (!enabled) return
         val appKey = AppConfig.APTABASE_APP_KEY
