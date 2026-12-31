@@ -222,6 +222,15 @@ fun OnboardingScreen(
                             }
                         }
                     )
+                    if (VoxAccessibilityService.isXiaomiFamily()) {
+                        PermissionGuideRow(
+                            icon = Icons.Rounded.BatteryChargingFull,
+                            title = stringResource(R.string.perm_autostart_title),
+                            guide = stringResource(R.string.perm_autostart_guide),
+                            granted = false,
+                            onClick = { VoxAccessibilityService.openAutoStartSettings(ctx) }
+                        )
+                    }
                     PermissionGuideRow(
                         icon = Icons.Rounded.TouchApp,
                         title = stringResource(R.string.perm_a11y_title),
