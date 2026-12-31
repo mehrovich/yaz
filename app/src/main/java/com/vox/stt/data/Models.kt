@@ -2,6 +2,7 @@ package com.vox.stt.data
 
 import android.content.Context
 import androidx.compose.runtime.Immutable
+import com.vox.stt.BuildConfig
 import org.json.JSONArray
 import org.json.JSONObject
 import java.io.File
@@ -184,7 +185,7 @@ data class AppSettings(
     val autoCopy: Boolean = false,
     val useDynamicColor: Boolean = false,
     val themeMode: String = "system",
-    val analyticsEnabled: Boolean = true,
+    val analyticsEnabled: Boolean = BuildConfig.ANALYTICS_ENABLED_DEFAULT,
     val onboardingDone: Boolean = false,
     val geminiApiKey: String = "",
     val groqApiKey: String = ""
@@ -204,7 +205,7 @@ class LocalStore(context: Context) {
         autoCopy = prefs.getBoolean("auto_copy", false),
         useDynamicColor = prefs.getBoolean("dynamic_color", false),
         themeMode = prefs.getString("theme_mode", "system") ?: "system",
-        analyticsEnabled = prefs.getBoolean("analytics_enabled", true),
+        analyticsEnabled = prefs.getBoolean("analytics_enabled", BuildConfig.ANALYTICS_ENABLED_DEFAULT),
         onboardingDone = prefs.getBoolean("onboarding_done", false),
         geminiApiKey = prefs.getString("gemini_api_key", "") ?: "",
         groqApiKey = prefs.getString("groq_api_key", "") ?: ""

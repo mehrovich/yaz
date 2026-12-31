@@ -1,0 +1,42 @@
+Categories:
+  - Writing
+  - System
+License: MIT
+AuthorName: Ali Askari
+SourceCode: https://github.com/sillvrman/yaz
+IssueTracker: https://github.com/sillvrman/yaz/issues
+Changelog: https://github.com/sillvrman/yaz/releases
+
+AutoName: Yaz
+Summary: Fast, offline Persian & English speech-to-text with a floating mic
+
+Description: |-
+  Yaz is a free, open-source, privacy-first Persian and English voice dictation
+  app for Android with an automatic floating microphone bubble.
+
+  Features:
+  * Offline dictation via Telegram's TinyASR models (34 MB Persian, 29 MB EN+FA)
+  * Additional engines: FastConformer Persian, Whisper (via sherpa-onnx), and live mode
+  * Automatic floating mic over text inputs using Android AccessibilityService
+  * Full Persian (RTL with Vazirmatn font) and English UI
+  * No ads and no analytics in the F-Droid build
+
+AntiFeatures:
+  NonFreeNet:
+    en-US: Users can optionally download speech models from Hugging Face or provide their own Gemini/Groq API keys.
+
+RepoType: git
+Repo: https://github.com/sillvrman/yaz.git
+
+Builds:
+  - versionName: 0.1.3-beta
+    versionCode: 4
+    commit: v0.1.3-beta
+    subdir: app
+    gradle:
+      - fdroid
+
+AutoUpdateMode: Version
+UpdateCheckMode: Tags
+CurrentVersion: 0.1.3-beta
+CurrentVersionCode: 4

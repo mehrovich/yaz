@@ -75,6 +75,21 @@ android {
 
     buildFeatures {
         compose = true
+        buildConfig = true
+    }
+
+    flavorDimensions += "distribution"
+    productFlavors {
+        create("full") {
+            dimension = "distribution"
+            buildConfigField("boolean", "ANALYTICS_ENABLED_DEFAULT", "true")
+            buildConfigField("boolean", "ANALYTICS_AVAILABLE", "true")
+        }
+        create("fdroid") {
+            dimension = "distribution"
+            buildConfigField("boolean", "ANALYTICS_ENABLED_DEFAULT", "false")
+            buildConfigField("boolean", "ANALYTICS_AVAILABLE", "false")
+        }
     }
 
     packaging {

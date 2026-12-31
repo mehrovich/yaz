@@ -99,6 +99,7 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.platform.LocalView
+import com.vox.stt.BuildConfig
 import com.vox.stt.R
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.PasswordVisualTransformation
@@ -1657,13 +1658,15 @@ private fun SettingsSheetContent(
                     onCheckedChange = { viewModel.setUseDynamicColor(it) }
                 )
 
-                InsetDivider()
+                if (BuildConfig.ANALYTICS_AVAILABLE) {
+                    InsetDivider()
 
-                SettingInsetToggle(
-                    title = stringResource(R.string.settings_analytics),
-                    checked = state.settings.analyticsEnabled,
-                    onCheckedChange = { viewModel.setAnalyticsEnabled(it) }
-                )
+                    SettingInsetToggle(
+                        title = stringResource(R.string.settings_analytics),
+                        checked = state.settings.analyticsEnabled,
+                        onCheckedChange = { viewModel.setAnalyticsEnabled(it) }
+                    )
+                }
             }
         }
 
