@@ -31,6 +31,8 @@ class VoxAccessibilityService : AccessibilityService() {
 
     companion object {
         private const val HIDE_DEBOUNCE_MS = 120L
+        private const val EVAL_COALESCE_MS = 60L
+        private const val WINDOW_RECHECK_MS = 280L
 
         @Volatile
         private var instanceRef: WeakReference<VoxAccessibilityService>? = null
@@ -131,13 +133,13 @@ class VoxAccessibilityService : AccessibilityService() {
 
     private val handler = Handler(Looper.getMainLooper())
     private var lastShouldShow = false
+    private val evalRunnable = Runnable {
+        evaluateInputState(force = false)
+    }
     private val hideRunnable = Runnable {
         if (!lastShouldShow && Settings.canDrawOverlays(this)) {
             sendOverlayAction(VoxOverlayService.ACTION_HIDE_IF_COLLAPSED, foreground = false)
         }
-    }
-    private val recheckRunnable = Runnable {
-        evaluateInputState(force = false)
     }
 
     override fun onServiceConnected() {
@@ -148,12 +150,11 @@ class VoxAccessibilityService : AccessibilityService() {
     }
 
     override fun onAccessibilityEvent(event: AccessibilityEvent?) {
-        evaluateInputState(force = false)
-        if (event?.eventType == AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED ||
-            event?.eventType == AccessibilityEvent.TYPE_WINDOWS_CHANGED
-        ) {
-            handler.removeCallbacks(recheckRunnable)
-            handler.postDelayed(recheckRunnable, 250L)
+        // Coalesce rapid event bursts so we don't spam synchronous findFocus() IPC on the UI thread.
+        handler.removeCallbacks(evalRunnable)
+        handler.postDelayed(evalRunnable, EVAL_COALESCE_MS)
+        if (event?.eventType == AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED) {
+            handler.postDelayed(evalRunnable, WINDOW_RECHECK_MS)
         }
     }
 
@@ -161,7 +162,7 @@ class VoxAccessibilityService : AccessibilityService() {
 
     override fun onDestroy() {
         handler.removeCallbacks(hideRunnable)
-        handler.removeCallbacks(recheckRunnable)
+        handler.removeCallbacks(evalRunnable)
         isInputActiveNow = false
         instanceRef = null
         _isRunningFlow.value = false
