@@ -145,14 +145,15 @@ fun VoxScreen(
     var showFloatingMicGuide by remember { mutableStateOf(false) }
 
     var hasOverlay by remember { mutableStateOf(Settings.canDrawOverlays(context)) }
-    var hasA11y by remember { mutableStateOf(VoxAccessibilityService.isRunning) }
+    val hasA11y by VoxAccessibilityService.isRunningFlow.collectAsStateWithLifecycle()
+    var a11yEnabledInSettings by remember { mutableStateOf(VoxAccessibilityService.isEnabledInSettings(context)) }
     var bubblePinned by remember { mutableStateOf(VoxOverlayService.isPinnedAlways) }
 
     DisposableEffect(lifecycleOwner) {
         val observer = LifecycleEventObserver { _, event ->
             if (event == Lifecycle.Event.ON_RESUME) {
                 hasOverlay = Settings.canDrawOverlays(context)
-                hasA11y = VoxAccessibilityService.isRunning
+                a11yEnabledInSettings = VoxAccessibilityService.isEnabledInSettings(context)
                 bubblePinned = VoxOverlayService.isPinnedAlways
             }
         }
@@ -329,10 +330,10 @@ fun VoxScreen(
                         )
                         Spacer(Modifier.width(10.dp))
                         Text(
-                            text = if (!hasOverlay) {
-                                stringResource(R.string.banner_allow_overlay)
-                            } else {
-                                stringResource(R.string.banner_enable_a11y)
+                            text = when {
+                                !hasOverlay -> stringResource(R.string.banner_allow_overlay)
+                                a11yEnabledInSettings && !hasA11y -> stringResource(R.string.banner_a11y_stopped)
+                                else -> stringResource(R.string.banner_enable_a11y)
                             },
                             style = MaterialTheme.typography.labelLarge,
                             color = colors.onPrimaryContainer,
@@ -1605,6 +1606,32 @@ private fun SettingsSheetContent(
                         tint = colors.onSurfaceVariant,
                         modifier = Modifier.size(18.dp)
                     )
+                }
+
+                if (VoxAccessibilityService.isXiaomiFamily()) {
+                    InsetDivider()
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clickable { VoxAccessibilityService.openAutoStartSettings(ctx) }
+                            .padding(horizontal = 14.dp, vertical = 12.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(stringResource(R.string.settings_autostart), style = MaterialTheme.typography.titleSmall, color = colors.onSurface)
+                            Text(
+                                text = stringResource(R.string.settings_autostart_desc),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = colors.onSurfaceVariant
+                            )
+                        }
+                        Icon(
+                            Icons.AutoMirrored.Rounded.KeyboardArrowRight,
+                            contentDescription = null,
+                            tint = colors.onSurfaceVariant,
+                            modifier = Modifier.size(18.dp)
+                        )
+                    }
                 }
 
                 InsetDivider()

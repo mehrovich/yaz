@@ -314,6 +314,15 @@ class VoxOverlayService : Service() {
         super.onDestroy()
     }
 
+    override fun onTaskRemoved(rootIntent: Intent?) {
+        super.onTaskRemoved(rootIntent)
+        // Keep the overlay service alive when the user swipes Yaz out of Recents.
+        if (isPinnedAlways && Settings.canDrawOverlays(this)) {
+            promoteToForeground()
+            if (!isExpanded) showEdgeBubble()
+        }
+    }
+
     private fun syncSettings() {
         val s = store.loadSettings()
         engineMode = s.engineMode
