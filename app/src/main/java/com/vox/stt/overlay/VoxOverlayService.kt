@@ -462,19 +462,13 @@ class VoxOverlayService : Service() {
     private fun showEdgeBubble() {
         val existing = edgeBubbleView
         if (existing != null && existing.isAttachedToWindow && trackedBubbleViews.size == 1) {
-            // Cancel any in-flight hide animation so rapid focus flicker never drops the bubble!
-            if (isHidingEdge) {
-                isHidingEdge = false
-                existing.animate().cancel()
-                existing.animate()
-                    .alpha(0.96f)
-                    .translationX(0f)
-                    .scaleX(1f)
-                    .scaleY(1f)
-                    .setDuration(160)
-                    .setInterpolator(OvershootInterpolator(1.1f))
-                    .start()
-            }
+            isHidingEdge = false
+            existing.animate().cancel()
+            existing.visibility = View.VISIBLE
+            existing.alpha = 1f
+            existing.scaleX = 1f
+            existing.scaleY = 1f
+            existing.translationX = 0f
             isBubbleShowing = true
             return
         }
@@ -494,10 +488,10 @@ class VoxOverlayService : Service() {
         val bubbleSize = 48.dp()
 
         val container = FrameLayout(this).apply {
-            alpha = 0f
-            scaleX = 0.72f
-            scaleY = 0.72f
-            translationX = if (onRight) 28f * dp else -28f * dp
+            alpha = 1f
+            scaleX = 1f
+            scaleY = 1f
+            translationX = 0f
         }
 
         val circle = FrameLayout(this).apply {
@@ -647,14 +641,6 @@ class VoxOverlayService : Service() {
             edgePillView = circle
             isHidingEdge = false
             isBubbleShowing = true
-            container.animate()
-                .alpha(0.96f)
-                .scaleX(1f)
-                .scaleY(1f)
-                .translationX(0f)
-                .setDuration(240)
-                .setInterpolator(OvershootInterpolator(1.25f))
-                .start()
         } catch (_: Exception) {
             isBubbleShowing = false
         }
@@ -674,38 +660,12 @@ class VoxOverlayService : Service() {
     }
 
     private fun hideEdgeBubbleAnimated() {
-        val view = edgeBubbleView
-        if (view == null) {
-            // Still sweep any orphaned bubble views just in case
-            removeEdgeBubbleImmediate()
-            if (!isExpanded && !isHoldToTalk && !isPinnedAlways) {
-                stopForeground(STOP_FOREGROUND_REMOVE)
-                stopSelf()
-            }
-            return
+        // Remove synchronously with zero animation race so alpha=0f or ghost windows can never stick!
+        removeEdgeBubbleImmediate()
+        if (!isExpanded && !isHoldToTalk && !isPinnedAlways) {
+            stopForeground(STOP_FOREGROUND_REMOVE)
+            stopSelf()
         }
-        if (isHidingEdge) return
-        isHidingEdge = true
-        isBubbleShowing = false
-        val dp = resources.displayMetrics.density
-        val onRight = prefs().getBoolean(PREF_EDGE_RIGHT, true)
-        view.animate().cancel()
-        view.animate()
-            .alpha(0f)
-            .scaleX(0.75f)
-            .scaleY(0.75f)
-            .translationX(if (onRight) 36f * dp else -36f * dp)
-            .setDuration(140)
-            .withEndAction {
-                if (isHidingEdge) {
-                    removeEdgeBubbleImmediate()
-                    if (!isExpanded && !isHoldToTalk && !isPinnedAlways) {
-                        stopForeground(STOP_FOREGROUND_REMOVE)
-                        stopSelf()
-                    }
-                }
-            }
-            .start()
     }
 
     private fun removeEdgeBubbleImmediate() {

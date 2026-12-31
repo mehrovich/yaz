@@ -22,7 +22,7 @@ import java.lang.ref.WeakReference
 class VoxAccessibilityService : AccessibilityService() {
 
     companion object {
-        private const val HIDE_DEBOUNCE_MS = 280L
+        private const val HIDE_DEBOUNCE_MS = 120L
 
         @Volatile
         private var instanceRef: WeakReference<VoxAccessibilityService>? = null
