@@ -325,7 +325,7 @@ fun OnboardingScreen(
                                     fontSize = 10.sp,
                                     fontWeight = FontWeight.Bold,
                                     color = if (recInstalled) Color(0xFF0A1F18) else colors.onPrimary,
-                                    letterSpacing = 0.6.sp
+                                    letterSpacing = 0.sp
                                 )
                             }
                             if (recInstalled) {

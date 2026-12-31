@@ -213,8 +213,10 @@ fun VoxScreen(
                         text = stringResource(R.string.app_name),
                         style = MaterialTheme.typography.headlineMedium.copy(
                             fontWeight = FontWeight.Bold,
-                            letterSpacing = (-0.6).sp
+                            letterSpacing = 0.sp
                         ),
+                        maxLines = 1,
+                        softWrap = false,
                         color = colors.onSurface
                     )
                     StatusBadge(engineState = state.engineState)
@@ -1748,7 +1750,7 @@ private fun SectionLabel(text: String) {
     Text(
         text = text,
         style = MaterialTheme.typography.labelSmall.copy(
-            letterSpacing = 0.8.sp,
+            letterSpacing = 0.sp,
             fontWeight = FontWeight.SemiBold
         ),
         color = MaterialTheme.colorScheme.onSurfaceVariant,

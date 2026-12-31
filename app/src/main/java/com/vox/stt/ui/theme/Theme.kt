@@ -98,7 +98,7 @@ private val ExpressiveTypography = Typography(
         fontWeight = FontWeight.Bold,
         fontSize = 32.sp,
         lineHeight = 40.sp,
-        letterSpacing = (-0.4).sp
+        letterSpacing = 0.sp
     ),
     headlineLarge = TextStyle(fontFamily = VazirmatnFontFamily, fontWeight = FontWeight.SemiBold, fontSize = 32.sp, lineHeight = 40.sp),
     headlineMedium = TextStyle(
@@ -106,7 +106,7 @@ private val ExpressiveTypography = Typography(
         fontWeight = FontWeight.SemiBold,
         fontSize = 26.sp,
         lineHeight = 36.sp,
-        letterSpacing = (-0.2).sp
+        letterSpacing = 0.sp
     ),
     headlineSmall = TextStyle(fontFamily = VazirmatnFontFamily, fontWeight = FontWeight.SemiBold, fontSize = 24.sp, lineHeight = 32.sp),
     titleLarge = TextStyle(
@@ -114,7 +114,7 @@ private val ExpressiveTypography = Typography(
         fontWeight = FontWeight.Bold,
         fontSize = 21.sp,
         lineHeight = 30.sp,
-        letterSpacing = (-0.2).sp
+        letterSpacing = 0.sp
     ),
     titleMedium = TextStyle(
         fontFamily = VazirmatnFontFamily,
