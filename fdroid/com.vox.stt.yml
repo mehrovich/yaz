@@ -29,14 +29,14 @@ RepoType: git
 Repo: https://github.com/sillvrman/yaz.git
 
 Builds:
-  - versionName: 0.1.3-beta
-    versionCode: 4
-    commit: v0.1.3-beta
+  - versionName: 0.1.4-beta
+    versionCode: 5
+    commit: v0.1.4-beta
     subdir: app
     gradle:
       - fdroid
 
 AutoUpdateMode: Version
 UpdateCheckMode: Tags
-CurrentVersion: 0.1.3-beta
-CurrentVersionCode: 4
+CurrentVersion: 0.1.4-beta
+CurrentVersionCode: 5
