@@ -83,7 +83,7 @@ class ModelManager(private val context: Context) {
             throw IllegalStateException("${spec.displayName} is installed via Mac/USB (no direct ONNX URL)")
         }
         val dir = modelDir(spec).apply { mkdirs() }
-        val isGzipped = spec.arch == ModelArch.TINYASR
+        val isGzipped = spec.gzipped
         val files = listOf(spec.tokensFile, spec.encoderFile, spec.decoderFile)
             .filter { it.isNotEmpty() }
             .map { if (isGzipped) "$it.gz" else it }
