@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">Vox STT</string>
+    <string name="accessibility_service_desc">Shows the floating Vox mic bubble when a keyboard or text box is active and inserts dictated text directly.</string>
+</resources>
