@@ -1,0 +1,16 @@
+name: Feature request
+description: Suggest an improvement, new language pack, or UI idea for Yaz
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Feature idea
+      description: Describe the feature you'd like to see in Yaz.
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why would this help?
+      description: What problem does it solve for you?

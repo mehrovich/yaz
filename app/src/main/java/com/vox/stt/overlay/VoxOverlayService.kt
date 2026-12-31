@@ -431,7 +431,7 @@ class VoxOverlayService : Service() {
         val notif = Notification.Builder(this, CHANNEL_ID)
             .setContentTitle("Yaz")
             .setContentText("Tap floating mic to dictate anywhere")
-            .setSmallIcon(R.drawable.ic_launcher)
+            .setSmallIcon(R.drawable.ic_notification)
             .setContentIntent(openIntent)
             .setOngoing(true)
             .build()
