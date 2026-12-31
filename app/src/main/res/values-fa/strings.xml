@@ -13,8 +13,10 @@
     <string name="perm_overlay_guide">۱. در لیست \u2066«Yaz»\u2069 را پیدا کنید  ۲. کلیدش را روشن کنید  ۳. دکمه بازگشت را بزنید.</string>
     <string name="perm_battery_title">باتری نامحدود</string>
     <string name="perm_battery_guide">۱. در پنجره بازشده \u2066«Allow»\u2069 یا \u2066«Unrestricted»\u2069 را بزنید تا سیستم یاز را نبندد.</string>
-    <string name="perm_a11y_title">آیکون شناور خودکار</string>
+    <string name="perm_a11y_title">آیکون شناور خودکار (اختیاری)</string>
     <string name="perm_a11y_guide">۱. وارد \u2066«Installed apps»\u2069 شوید  ۲. \u2066«Yaz Floating Mic»\u2069 را بزنید  ۳. روشنش کنید و \u2066«Allow»\u2069 بزنید، سپس برگردید.</string>
+    <string name="perm_restricted_title">قفل است؟ فعال‌سازی تنظیمات محدودشده (اندروید ۱۳+)</string>
+    <string name="perm_restricted_guide">برای باز کردن اطلاعات برنامه بزنید ← روی منوی سه‌نقطه (⋮) یا پایین صفحه بروید ← \u2066«Allow restricted settings»\u2069 را تایید کنید و دوباره تلاش کنید.</string>
     <string name="onboarding_continue">ادامه</string>
     <string name="onboarding_enable_more_one">%1$d دسترسی دیگر را فعال کنید</string>
     <string name="onboarding_enable_more_other">%1$d دسترسی دیگر را فعال کنید</string>
