@@ -175,8 +175,8 @@ data class TranscriptionItem(
 
 @Immutable
 data class AppSettings(
-    val engineMode: String = "live", // "live", "gemini", "groq", "whisper"
-    val selectedModelId: String = "whisper-turbo",
+    val engineMode: String = "whisper", // "live", "gemini", "groq", "whisper"
+    val selectedModelId: String = "tinyasr-fa",
     val languageCode: String = "fa",
     val numThreads: Int = 4,
     val provider: String = "cpu", // "cpu", "xnnpack", "nnapi"
@@ -185,6 +185,7 @@ data class AppSettings(
     val useDynamicColor: Boolean = false,
     val themeMode: String = "system",
     val analyticsEnabled: Boolean = true,
+    val onboardingDone: Boolean = false,
     val geminiApiKey: String = "",
     val groqApiKey: String = ""
 )
@@ -194,8 +195,8 @@ class LocalStore(context: Context) {
     private val historyFile = File(context.filesDir, "history.json")
 
     fun loadSettings(): AppSettings = AppSettings(
-        engineMode = prefs.getString("engine_mode", "live") ?: "live",
-        selectedModelId = prefs.getString("model_id", "whisper-turbo") ?: "whisper-turbo",
+        engineMode = prefs.getString("engine_mode", "whisper") ?: "whisper",
+        selectedModelId = prefs.getString("model_id", "tinyasr-fa") ?: "tinyasr-fa",
         languageCode = prefs.getString("lang_code", "fa") ?: "fa",
         numThreads = prefs.getInt("num_threads", 4).coerceIn(1, 8),
         provider = prefs.getString("provider", "cpu") ?: "cpu",
@@ -204,6 +205,7 @@ class LocalStore(context: Context) {
         useDynamicColor = prefs.getBoolean("dynamic_color", false),
         themeMode = prefs.getString("theme_mode", "system") ?: "system",
         analyticsEnabled = prefs.getBoolean("analytics_enabled", true),
+        onboardingDone = prefs.getBoolean("onboarding_done", false),
         geminiApiKey = prefs.getString("gemini_api_key", "") ?: "",
         groqApiKey = prefs.getString("groq_api_key", "") ?: ""
     )
@@ -220,6 +222,7 @@ class LocalStore(context: Context) {
             .putBoolean("dynamic_color", settings.useDynamicColor)
             .putString("theme_mode", settings.themeMode)
             .putBoolean("analytics_enabled", settings.analyticsEnabled)
+            .putBoolean("onboarding_done", settings.onboardingDone)
             .putString("gemini_api_key", settings.geminiApiKey)
             .putString("groq_api_key", settings.groqApiKey)
             .apply()

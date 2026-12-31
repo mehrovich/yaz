@@ -1004,6 +1004,13 @@ class VoxViewModel(application: Application) : AndroidViewModel(application) {
         _uiState.update { it.copy(settings = updated) }
     }
 
+    fun completeOnboarding() {
+        val updated = _uiState.value.settings.copy(onboardingDone = true)
+        store.saveSettings(updated)
+        _uiState.update { it.copy(settings = updated) }
+        prepareActiveEngine()
+    }
+
     fun checkForUpdates(onUpdateFound: (url: String) -> Unit) {
         val currentVersion = runCatching {
             val ctx = getApplication<Application>()

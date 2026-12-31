@@ -56,14 +56,6 @@ class MainActivity : ComponentActivity() {
                     )
                 }
 
-                val multiPermissionLauncher = rememberLauncherForActivityResult(
-                    contract = ActivityResultContracts.RequestMultiplePermissions()
-                ) { results ->
-                    results[Manifest.permission.RECORD_AUDIO]?.let { granted ->
-                        hasAudioPermission = granted
-                    }
-                }
-
                 val permissionLauncher = rememberLauncherForActivityResult(
                     contract = ActivityResultContracts.RequestPermission()
                 ) { granted ->
@@ -72,22 +64,6 @@ class MainActivity : ComponentActivity() {
                         viewModel.toggleRecording()
                     } else {
                         viewModel.showToast("Microphone permission is required")
-                    }
-                }
-
-                // Request runtime permissions upfront on first launch
-                LaunchedEffect(Unit) {
-                    val needed = buildList {
-                        if (ContextCompat.checkSelfPermission(this@MainActivity, Manifest.permission.RECORD_AUDIO)
-                            != PackageManager.PERMISSION_GRANTED
-                        ) add(Manifest.permission.RECORD_AUDIO)
-                        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
-                            ContextCompat.checkSelfPermission(this@MainActivity, Manifest.permission.POST_NOTIFICATIONS)
-                            != PackageManager.PERMISSION_GRANTED
-                        ) add(Manifest.permission.POST_NOTIFICATIONS)
-                    }
-                    if (needed.isNotEmpty()) {
-                        multiPermissionLauncher.launch(needed.toTypedArray())
                     }
                 }
 

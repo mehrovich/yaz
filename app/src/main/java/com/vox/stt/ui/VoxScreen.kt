@@ -139,6 +139,7 @@ fun VoxScreen(
     var showSettingsSheet by remember { mutableStateOf(false) }
     var showLanguageSheet by remember { mutableStateOf(false) }
     var showHistorySheet by remember { mutableStateOf(false) }
+    var showFloatingMicGuide by remember { mutableStateOf(false) }
 
     var hasOverlay by remember { mutableStateOf(Settings.canDrawOverlays(context)) }
     var hasA11y by remember { mutableStateOf(VoxAccessibilityService.isRunning) }
@@ -170,6 +171,17 @@ fun VoxScreen(
     }
     val colors = MaterialTheme.colorScheme
     val engineMode = state.settings.engineMode
+
+    if (!state.settings.onboardingDone) {
+        OnboardingScreen(
+            viewModel = viewModel,
+            onComplete = {
+                showFloatingMicGuide = true
+                viewModel.completeOnboarding()
+            }
+        )
+        return
+    }
 
     Scaffold(
         containerColor = colors.background,
@@ -327,6 +339,82 @@ fun VoxScreen(
                             tint = colors.onPrimaryContainer.copy(alpha = 0.7f),
                             modifier = Modifier.size(18.dp)
                         )
+                    }
+                }
+            }
+
+            // One-time post-onboarding guide explaining that the floating mic is active
+            AnimatedVisibility(visible = showFloatingMicGuide && hasOverlay && hasA11y) {
+                Surface(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(top = 10.dp),
+                    shape = RoundedCornerShape(18.dp),
+                    color = colors.surfaceContainerLow,
+                    border = androidx.compose.foundation.BorderStroke(
+                        1.dp,
+                        Color(0xFF34D399).copy(alpha = 0.5f)
+                    )
+                ) {
+                    Column(modifier = Modifier.padding(14.dp)) {
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(8.dp)
+                        ) {
+                            Box(
+                                modifier = Modifier
+                                    .size(9.dp)
+                                    .clip(CircleShape)
+                                    .background(Color(0xFF34D399))
+                            )
+                            Text(
+                                text = "Floating Mic is Active",
+                                style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold),
+                                color = colors.onSurface
+                            )
+                        }
+                        Spacer(Modifier.height(6.dp))
+                        Text(
+                            text = "Open any app (Telegram, WhatsApp, Notes…), tap a text input, then tap the floating Yaz mic to speak and insert text automatically.",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = colors.onSurfaceVariant
+                        )
+                        Spacer(Modifier.height(10.dp))
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            TextButton(
+                                onClick = {
+                                    if (!bubblePinned && Settings.canDrawOverlays(context)) {
+                                        bubblePinned = true
+                                        context.startForegroundService(
+                                            Intent(context, VoxOverlayService::class.java).apply {
+                                                action = VoxOverlayService.ACTION_SHOW_ALWAYS
+                                            }
+                                        )
+                                        viewModel.showToast("Floating mic pinned — drag it anywhere!")
+                                    }
+                                }
+                            ) {
+                                Text("Show Mic Now", color = colors.primary)
+                            }
+                            Surface(
+                                modifier = Modifier
+                                    .clip(CircleShape)
+                                    .clickable { showFloatingMicGuide = false },
+                                shape = CircleShape,
+                                color = colors.primary
+                            ) {
+                                Text(
+                                    text = "Got it",
+                                    modifier = Modifier.padding(horizontal = 14.dp, vertical = 7.dp),
+                                    style = MaterialTheme.typography.labelLarge,
+                                    color = colors.onPrimary
+                                )
+                            }
+                        }
                     }
                 }
             }

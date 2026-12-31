@@ -25,6 +25,8 @@ Fast, privacy-first **Persian & English Speech-to-Text** for Android — with a 
 
 Grab the latest APK from [GitHub Releases](https://github.com/sillvrman/yaz/releases).
 
+> **Note about Google Play Protect:** Because Yaz is distributed directly via GitHub Releases (not Google Play), Android may show an *"App from unknown source / Play Protect"* warning on install. Tap **More details → Install anyway**. The full source code is open and auditable in this repository.
+
 ## Building from Source
 
 1. Install **Android SDK** (API 35) and **JDK 17**.
