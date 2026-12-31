@@ -26,7 +26,8 @@ data class WhisperModelSpec(
     val encoderFile: String, // For NEMO_CTC, this holds model.onnx
     val decoderFile: String = "", // Empty for NEMO_CTC
     val tokensFile: String,
-    val baseUrl: String
+    val baseUrl: String,
+    val gzipped: Boolean = false
 )
 
 object ModelCatalog {
@@ -42,7 +43,8 @@ object ModelCatalog {
             encoderFile = "fa.tzf",
             decoderFile = "silero_vad.onnx",
             tokensFile = "",
-            baseUrl = "https://huggingface.co/TelegramMessenger/TinyASR/resolve/main/models"
+            baseUrl = "https://huggingface.co/TelegramMessenger/TinyASR/resolve/main/models",
+            gzipped = true
         ),
         WhisperModelSpec(
             id = "tinyasr-en-fa",
@@ -55,7 +57,22 @@ object ModelCatalog {
             encoderFile = "en-fa.tzf",
             decoderFile = "silero_vad.onnx",
             tokensFile = "",
-            baseUrl = "https://huggingface.co/TelegramMessenger/TinyASR/resolve/main/models"
+            baseUrl = "https://huggingface.co/TelegramMessenger/TinyASR/resolve/main/models",
+            gzipped = true
+        ),
+        WhisperModelSpec(
+            id = "shenava-rizeh-v1.6",
+            displayName = "Shenava Rizeh v1.6",
+            shortName = "Rizeh",
+            badge = "35 MB",
+            description = "TinyASR TZF3 Persian fine-tune · Everyday speech + poetry",
+            approxSizeMb = 36,
+            arch = ModelArch.TINYASR,
+            encoderFile = "shenava-rizeh-v1.6.tzf",
+            decoderFile = "silero_vad.onnx",
+            tokensFile = "",
+            baseUrl = "https://huggingface.co/Reza2kn/Shenava-Rizeh-v1.6/resolve/main",
+            gzipped = false
         ),
         WhisperModelSpec(
             id = "fastconformer-fa",
