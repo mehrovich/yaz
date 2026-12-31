@@ -56,6 +56,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -64,6 +65,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.vox.stt.R
 import com.vox.stt.VoxViewModel
 import com.vox.stt.data.ModelCatalog
 import com.vox.stt.overlay.VoxAccessibilityService
@@ -159,13 +161,13 @@ fun OnboardingScreen(
                 val allPermissionsGranted = pendingCount == 0
 
                 Text(
-                    text = "Quick Setup",
+                    text = stringResource(R.string.onboarding_setup_title),
                     style = MaterialTheme.typography.displaySmall.copy(fontWeight = FontWeight.Bold),
                     color = colors.onSurface
                 )
                 Spacer(Modifier.height(6.dp))
                 Text(
-                    text = "Tap each item below and follow the steps to enable it. You'll automatically return here once granted.",
+                    text = stringResource(R.string.onboarding_setup_subtitle),
                     style = MaterialTheme.typography.bodyMedium,
                     color = colors.onSurfaceVariant
                 )
@@ -180,24 +182,24 @@ fun OnboardingScreen(
                 ) {
                     PermissionGuideRow(
                         icon = Icons.Rounded.Mic,
-                        title = "Microphone",
-                        guide = "1. Tap here  2. Choose 'While using the app' so Yaz can hear your voice.",
+                        title = stringResource(R.string.perm_mic_title),
+                        guide = stringResource(R.string.perm_mic_guide),
                         granted = hasMic,
                         onClick = { micLauncher.launch(Manifest.permission.RECORD_AUDIO) }
                     )
                     if (requiresNotif) {
                         PermissionGuideRow(
                             icon = Icons.Rounded.Notifications,
-                            title = "Notifications",
-                            guide = "1. Tap here  2. Tap 'Allow' to keep the floating mic running in the background.",
+                            title = stringResource(R.string.perm_notif_title),
+                            guide = stringResource(R.string.perm_notif_guide),
                             granted = hasNotif,
                             onClick = { notifLauncher.launch(Manifest.permission.POST_NOTIFICATIONS) }
                         )
                     }
                     PermissionGuideRow(
                         icon = Icons.Rounded.PictureInPictureAlt,
-                        title = "Display over other apps",
-                        guide = "1. Find 'Yaz' in the list  2. Toggle it ON  3. Press Back to return here.",
+                        title = stringResource(R.string.perm_overlay_title),
+                        guide = stringResource(R.string.perm_overlay_guide),
                         granted = hasOverlay,
                         onClick = {
                             ctx.startActivity(
@@ -207,8 +209,8 @@ fun OnboardingScreen(
                     )
                     PermissionGuideRow(
                         icon = Icons.Rounded.BatteryChargingFull,
-                        title = "Unrestricted Battery",
-                        guide = "1. Tap 'Allow' in the popup (or choose 'Unrestricted') so the system never stops Yaz.",
+                        title = stringResource(R.string.perm_battery_title),
+                        guide = stringResource(R.string.perm_battery_guide),
                         granted = hasBattery,
                         onClick = {
                             runCatching {
@@ -223,8 +225,8 @@ fun OnboardingScreen(
                     )
                     PermissionGuideRow(
                         icon = Icons.Rounded.TouchApp,
-                        title = "Auto Floating Mic",
-                        guide = "1. Open 'Installed apps'  2. Select 'Yaz Floating Mic'  3. Toggle it ON  4. Tap 'Allow', then press Back.",
+                        title = stringResource(R.string.perm_a11y_title),
+                        guide = stringResource(R.string.perm_a11y_guide),
                         granted = hasA11y,
                         onClick = { ctx.startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)) }
                     )
@@ -243,10 +245,10 @@ fun OnboardingScreen(
                 ) {
                     Box(contentAlignment = Alignment.Center) {
                         Text(
-                            text = if (allPermissionsGranted) {
-                                "Continue"
-                            } else {
-                                "Enable $pendingCount more permission${if (pendingCount == 1) "" else "s"}"
+                            text = when {
+                                allPermissionsGranted -> stringResource(R.string.onboarding_continue)
+                                pendingCount == 1 -> stringResource(R.string.onboarding_enable_more_one, pendingCount)
+                                else -> stringResource(R.string.onboarding_enable_more_other, pendingCount)
                             },
                             style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold),
                             color = if (allPermissionsGranted) colors.onPrimary else colors.onSurfaceVariant
@@ -265,13 +267,13 @@ fun OnboardingScreen(
                 val isDownloading = state.downloadState != null
 
                 Text(
-                    text = "Choose a Model",
+                    text = stringResource(R.string.onboarding_models_title),
                     style = MaterialTheme.typography.displaySmall.copy(fontWeight = FontWeight.Bold),
                     color = colors.onSurface
                 )
                 Spacer(Modifier.height(6.dp))
                 Text(
-                    text = "Download an offline model to continue. We recommend Telegram's TinyASR Persian for fast, tiny, reliable dictation.",
+                    text = stringResource(R.string.onboarding_models_subtitle),
                     style = MaterialTheme.typography.bodyMedium,
                     color = colors.onSurfaceVariant
                 )
@@ -315,7 +317,11 @@ fun OnboardingScreen(
                                     .padding(horizontal = 10.dp, vertical = 4.dp)
                             ) {
                                 Text(
-                                    text = if (recInstalled) "INSTALLED · RECOMMENDED" else "RECOMMENDED · ${recommendedModel.badge}",
+                                    text = if (recInstalled) {
+                                        stringResource(R.string.onboarding_installed_recommended)
+                                    } else {
+                                        stringResource(R.string.onboarding_recommended_badge, recommendedModel.badge)
+                                    },
                                     fontSize = 10.sp,
                                     fontWeight = FontWeight.Bold,
                                     color = if (recInstalled) Color(0xFF0A1F18) else colors.onPrimary,
@@ -435,9 +441,9 @@ fun OnboardingScreen(
                     Box(contentAlignment = Alignment.Center) {
                         Text(
                             text = when {
-                                hasAnyModelInstalled -> "Start Using Yaz"
-                                isDownloading -> "Downloading model…"
-                                else -> "Download a model to continue"
+                                hasAnyModelInstalled -> stringResource(R.string.onboarding_start)
+                                isDownloading -> stringResource(R.string.onboarding_downloading)
+                                else -> stringResource(R.string.onboarding_download_required)
                             },
                             style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold),
                             color = if (hasAnyModelInstalled) colors.onPrimary else colors.onSurfaceVariant

@@ -1,0 +1,107 @@
+<resources>
+    <string name="app_name">یاز</string>
+    <string name="accessibility_service_desc">هنگام فوکوس روی هر کادر متنی، آیکون شناور میکروفون یاز را نمایش می‌دهد و متن تبدیل‌شده را مستقیم درج می‌کند.</string>
+
+    <!-- Onboarding: Step 1 (Permissions) -->
+    <string name="onboarding_setup_title">راه‌اندازی سریع</string>
+    <string name="onboarding_setup_subtitle">روی هر مورد بزنید و طبق راهنما آن را فعال کنید. پس از فعال‌سازی به این صفحه برگردید.</string>
+    <string name="perm_mic_title">میکروفون</string>
+    <string name="perm_mic_guide">۱. اینجا بزنید  ۲. گزینه «While using the app» (هنگام استفاده از برنامه) را انتخاب کنید.</string>
+    <string name="perm_notif_title">اعلان‌ها</string>
+    <string name="perm_notif_guide">۱. اینجا بزنید  ۲. «Allow» (اجازه دادن) را بزنید تا سرویس شناور در پس‌زمینه فعال بماند.</string>
+    <string name="perm_overlay_title">نمایش روی سایر برنامه‌ها</string>
+    <string name="perm_overlay_guide">۱. در لیست «Yaz» را پیدا کنید  ۲. کلیدش را روشن کنید  ۳. دکمه بازگشت را بزنید.</string>
+    <string name="perm_battery_title">باتری نامحدود</string>
+    <string name="perm_battery_guide">۱. در پنجره بازشده «Allow» را بزنید (یا حالت Unrestricted) تا سیستم یاز را نبندد.</string>
+    <string name="perm_a11y_title">آیکون شناور خودکار</string>
+    <string name="perm_a11y_guide">۱. وارد «Installed apps» شوید  ۲. «Yaz Floating Mic» را بزنید  ۳. روشنش کنید و «Allow» بزنید، سپس برگردید.</string>
+    <string name="onboarding_continue">ادامه</string>
+    <string name="onboarding_enable_more_one">%1$d دسترسی دیگر را فعال کنید</string>
+    <string name="onboarding_enable_more_other">%1$d دسترسی دیگر را فعال کنید</string>
+
+    <!-- Onboarding: Step 2 (Models) -->
+    <string name="onboarding_models_title">انتخاب مدل</string>
+    <string name="onboarding_models_subtitle">برای ادامه، یک مدل آفلاین دانلود کنید. مدل TinyASR تلگرام برای تایپ فارسی سریع، کم‌حجم و دقیق پیشنهاد می‌شود.</string>
+    <string name="onboarding_recommended_badge">پیشنهادی · %1$s</string>
+    <string name="onboarding_installed_recommended">نصب‌شده · پیشنهادی</string>
+    <string name="onboarding_start">شروع کار با یاز</string>
+    <string name="onboarding_downloading">در حال دانلود مدل…</string>
+    <string name="onboarding_download_required">برای ادامه یک مدل دانلود کنید</string>
+
+    <!-- Post-onboarding Floating Mic Guide -->
+    <string name="guide_floating_title">آیکون شناور فعال است</string>
+    <string name="guide_floating_body">وارد هر برنامه‌ای (تلگرام، واتساپ، یادداشت‌ها و…) شوید، روی یک کادر متنی بزنید، بعد آیکون شناور یاز را لمس کنید و صحبت کنید تا متن خودکار تایپ شود.</string>
+    <string name="guide_show_mic_now">نمایش الان</string>
+    <string name="guide_got_it">متوجه شدم</string>
+
+    <!-- Home Screen -->
+    <string name="status_ready">آماده</string>
+    <string name="status_recording">در حال ضبط</string>
+    <string name="status_loading">در حال بارگذاری</string>
+    <string name="status_working">در حال پردازش</string>
+    <string name="status_setup">نیاز به راه‌اندازی</string>
+    <string name="status_error">خطا</string>
+    <string name="status_idle">آماده</string>
+    <string name="engine_live">زنده</string>
+    <string name="engine_offline">آفلاین</string>
+    <string name="engine_cloud">ابری</string>
+    <string name="banner_allow_overlay">مجوز نمایش روی برنامه‌ها را فعال کنید</string>
+    <string name="banner_enable_a11y">آیکون شناور خودکار را فعال کنید</string>
+    <string name="finishing">در حال اتمام…</string>
+    <string name="listening">در حال شنیدن…</string>
+    <string name="download_model_to_start">برای شروع یک مدل دانلود کنید</string>
+    <string name="browse_models">مشاهده مدل‌ها</string>
+    <string name="recent">موارد اخیر</string>
+    <string name="tap_mic_to_speak">برای صحبت میکروفون را بزنید</string>
+    <string name="hint_live">تبدیل لحظه‌ای · فارسی و انگلیسی</string>
+    <string name="hint_gemini">هوش مصنوعی Gemini · نقطه‌گذاری هوشمند</string>
+    <string name="hint_groq">Groq Whisper Turbo · پردازش سریع ابری</string>
+    <string name="hint_on_device">روی دستگاه · %1$s</string>
+    <string name="action_copy">کپی</string>
+    <string name="action_share">اشتراک‌گذاری</string>
+    <string name="action_clear">پاک کردن</string>
+    <string name="action_new">جدید</string>
+    <string name="action_delete">حذف</string>
+    <string name="action_save">ذخیره</string>
+    <string name="toast_auto_mode">حالت خودکار: فقط روی کادرهای متنی نمایش داده می‌شود</string>
+    <string name="toast_mic_hidden">میکروفون شناور پنهان شد</string>
+    <string name="toast_mic_pinned">میکروفون شناور پین شد</string>
+    <string name="toast_mic_pinned_drag">میکروفون شناور پین شد — می‌توانید جابه‌جایش کنید!</string>
+
+    <!-- Settings -->
+    <string name="settings_title">تنظیمات</string>
+    <string name="settings_live_title">تبدیل زنده سیستم</string>
+    <string name="settings_live_desc">تبدیل لحظه‌ای کلمه‌به‌کلمه فارسی و انگلیسی با گوگل. بعد از ۲۵ ثانیه سکوت متوقف می‌شود (برای دیکته پیوسته از TinyFA استفاده کنید).</string>
+    <string name="settings_gemini_title">کلید API جمنای</string>
+    <string name="settings_groq_title">Groq Whisper Turbo</string>
+    <string name="settings_verifying">در حال بررسی…</string>
+    <string name="settings_key_saved">کلید ذخیره شد</string>
+    <string name="settings_section_models">مدل‌های آفلاین</string>
+    <string name="settings_cpu_threads">تعداد رشته‌های پردازنده</string>
+    <string name="settings_section_general">عمومی</string>
+    <string name="settings_floating_mic">میکروفون شناور</string>
+    <string name="settings_floating_auto">خودکار · فقط روی کادرهای متنی</string>
+    <string name="settings_floating_tap">برای فعال‌سازی لمس کنید</string>
+    <string name="settings_battery">باتری پس‌زمینه</string>
+    <string name="settings_battery_ok">نامحدود · بسته نمی‌شود</string>
+    <string name="settings_battery_tap">برای جلوگیری از توقف لمس کنید</string>
+    <string name="settings_theme">پوسته</string>
+    <string name="theme_auto">خودکار</string>
+    <string name="theme_dark">تیره</string>
+    <string name="theme_light">روشن</string>
+    <string name="settings_auto_copy">کپی خودکار متن</string>
+    <string name="settings_dynamic_color">رنگ پویای تصویر زمینه</string>
+    <string name="settings_analytics">آمار ناشناس</string>
+    <string name="settings_section_about">درباره</string>
+    <string name="settings_check_updates">بررسی به‌روزرسانی</string>
+    <string name="settings_version_fmt">نسخه %1$s · گیت‌هاب</string>
+    <string name="settings_source_code">کد منبع (GitHub)</string>
+    <string name="settings_telegram_channel">کانال تلگرام</string>
+    <string name="settings_telegram_sub">آپدیت‌ها و اخبار</string>
+
+    <!-- Language & History Sheets -->
+    <string name="language_title">زبان گفتار</string>
+    <string name="history_title_fmt">تاریخچه (%1$d)</string>
+    <string name="history_clear_all">پاک کردن همه</string>
+    <string name="history_empty">هنوز متنی ثبت نشده است</string>
+</resources>

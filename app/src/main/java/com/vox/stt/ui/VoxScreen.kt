@@ -97,7 +97,9 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.platform.LocalView
+import com.vox.stt.R
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.style.TextDirection
@@ -208,7 +210,7 @@ fun VoxScreen(
                     horizontalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
                     Text(
-                        text = "Yaz",
+                        text = stringResource(R.string.app_name),
                         style = MaterialTheme.typography.headlineMedium.copy(
                             fontWeight = FontWeight.Bold,
                             letterSpacing = (-0.6).sp
@@ -242,9 +244,9 @@ fun VoxScreen(
                                 )
                                 viewModel.showToast(
                                     if (VoxAccessibilityService.isRunning) {
-                                        "Auto mode: shows only on inputs"
+                                        context.getString(R.string.toast_auto_mode)
                                     } else {
-                                        "Floating mic hidden"
+                                        context.getString(R.string.toast_mic_hidden)
                                     }
                                 )
                             } else {
@@ -254,7 +256,7 @@ fun VoxScreen(
                                         action = VoxOverlayService.ACTION_SHOW_ALWAYS
                                     }
                                 )
-                                viewModel.showToast("Floating mic pinned")
+                                viewModel.showToast(context.getString(R.string.toast_mic_pinned))
                             }
                         }
                     )
@@ -325,9 +327,9 @@ fun VoxScreen(
                         Spacer(Modifier.width(10.dp))
                         Text(
                             text = if (!hasOverlay) {
-                                "Allow overlay to show mic over apps"
+                                stringResource(R.string.banner_allow_overlay)
                             } else {
-                                "Enable Auto-Mic for text inputs"
+                                stringResource(R.string.banner_enable_a11y)
                             },
                             style = MaterialTheme.typography.labelLarge,
                             color = colors.onPrimaryContainer,
@@ -368,14 +370,14 @@ fun VoxScreen(
                                     .background(Color(0xFF34D399))
                             )
                             Text(
-                                text = "Floating Mic is Active",
+                                text = stringResource(R.string.guide_floating_title),
                                 style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold),
                                 color = colors.onSurface
                             )
                         }
                         Spacer(Modifier.height(6.dp))
                         Text(
-                            text = "Open any app (Telegram, WhatsApp, Notes…), tap a text input, then tap the floating Yaz mic to speak and insert text automatically.",
+                            text = stringResource(R.string.guide_floating_body),
                             style = MaterialTheme.typography.bodySmall,
                             color = colors.onSurfaceVariant
                         )
@@ -394,11 +396,11 @@ fun VoxScreen(
                                                 action = VoxOverlayService.ACTION_SHOW_ALWAYS
                                             }
                                         )
-                                        viewModel.showToast("Floating mic pinned — drag it anywhere!")
+                                        viewModel.showToast(context.getString(R.string.toast_mic_pinned_drag))
                                     }
                                 }
                             ) {
-                                Text("Show Mic Now", color = colors.primary)
+                                Text(stringResource(R.string.guide_show_mic_now), color = colors.primary)
                             }
                             Surface(
                                 modifier = Modifier
@@ -408,7 +410,7 @@ fun VoxScreen(
                                 color = colors.primary
                             ) {
                                 Text(
-                                    text = "Got it",
+                                    text = stringResource(R.string.guide_got_it),
                                     modifier = Modifier.padding(horizontal = 14.dp, vertical = 7.dp),
                                     style = MaterialTheme.typography.labelLarge,
                                     color = colors.onPrimary
@@ -454,7 +456,7 @@ fun VoxScreen(
                                     )
                                     Spacer(Modifier.width(8.dp))
                                     Text(
-                                        text = "Finishing…",
+                                        text = stringResource(R.string.finishing),
                                         style = MaterialTheme.typography.labelMedium,
                                         color = colors.primary
                                     )
@@ -568,7 +570,7 @@ fun VoxScreen(
                                     )
                                     Spacer(Modifier.height(16.dp))
                                     Text(
-                                        text = "Listening…",
+                                        text = stringResource(R.string.listening),
                                         style = MaterialTheme.typography.titleMedium,
                                         color = colors.onSurfaceVariant
                                     )
@@ -588,7 +590,7 @@ fun VoxScreen(
                                     )
                                     Spacer(Modifier.height(12.dp))
                                     Text(
-                                        text = "Download a model to start",
+                                        text = stringResource(R.string.download_model_to_start),
                                         style = MaterialTheme.typography.titleMedium,
                                         color = colors.onSurface
                                     )
@@ -601,7 +603,7 @@ fun VoxScreen(
                                         color = colors.primary
                                     ) {
                                         Text(
-                                            text = "Browse Models",
+                                            text = stringResource(R.string.browse_models),
                                             style = MaterialTheme.typography.labelLarge,
                                             color = colors.onPrimary,
                                             modifier = Modifier.padding(horizontal = 18.dp, vertical = 10.dp)
@@ -613,7 +615,7 @@ fun VoxScreen(
                                 // Show recent dictations as sleek Telegram chat bubbles right on home!
                                 Column(modifier = Modifier.fillMaxSize()) {
                                     Text(
-                                        text = "Recent",
+                                        text = stringResource(R.string.recent),
                                         style = MaterialTheme.typography.labelMedium,
                                         color = colors.onSurfaceVariant,
                                         modifier = Modifier.padding(bottom = 8.dp)
@@ -654,17 +656,17 @@ fun VoxScreen(
                                     }
                                     Spacer(Modifier.height(16.dp))
                                     Text(
-                                        text = "Tap mic to speak",
+                                        text = stringResource(R.string.tap_mic_to_speak),
                                         style = MaterialTheme.typography.titleLarge,
                                         color = colors.onSurface
                                     )
                                     Spacer(Modifier.height(6.dp))
                                     Text(
                                         text = when (engineMode) {
-                                            "live" -> "Instant streaming · Persian & English"
-                                            "gemini" -> "Gemini AI · Smart punctuation"
-                                            "groq" -> "Groq Whisper Turbo · Cloud fast"
-                                            else -> "On-device · ${activeModel.displayName}"
+                                            "live" -> stringResource(R.string.hint_live)
+                                            "gemini" -> stringResource(R.string.hint_gemini)
+                                            "groq" -> stringResource(R.string.hint_groq)
+                                            else -> stringResource(R.string.hint_on_device, activeModel.displayName)
                                         },
                                         style = MaterialTheme.typography.bodySmall,
                                         color = colors.onSurfaceVariant
@@ -701,7 +703,7 @@ fun VoxScreen(
                         ) {
                             ActionPillButton(
                                 icon = Icons.Rounded.ContentCopy,
-                                label = "Copy",
+                                label = stringResource(R.string.action_copy),
                                 primary = true,
                                 modifier = Modifier.weight(1.2f),
                                 onClick = {
@@ -711,7 +713,7 @@ fun VoxScreen(
                             )
                             ActionPillButton(
                                 icon = Icons.Rounded.Share,
-                                label = "Share",
+                                label = stringResource(R.string.action_share),
                                 primary = false,
                                 modifier = Modifier.weight(1f),
                                 onClick = {
@@ -719,7 +721,7 @@ fun VoxScreen(
                                         type = "text/plain"
                                         putExtra(Intent.EXTRA_TEXT, state.transcript)
                                     }
-                                    context.startActivity(Intent.createChooser(shareIntent, "Share"))
+                                    context.startActivity(Intent.createChooser(shareIntent, context.getString(R.string.action_share)))
                                 }
                             )
                             Surface(
@@ -937,13 +939,13 @@ private fun HeaderCircleButton(
 private fun StatusBadge(engineState: EngineState) {
     val colors = MaterialTheme.colorScheme
     val (dotColor, label) = when (engineState) {
-        EngineState.READY -> Color(0xFF34D399) to "Ready"
-        EngineState.RECORDING -> colors.error to "Recording"
-        EngineState.LOADING_MODEL -> colors.primary to "Loading"
-        EngineState.TRANSCRIBING -> colors.primary to "Working"
-        EngineState.NO_MODEL -> colors.onSurfaceVariant to "Setup"
-        EngineState.ERROR -> colors.error to "Error"
-        EngineState.IDLE -> colors.onSurfaceVariant to "Idle"
+        EngineState.READY -> Color(0xFF34D399) to stringResource(R.string.status_ready)
+        EngineState.RECORDING -> colors.error to stringResource(R.string.status_recording)
+        EngineState.LOADING_MODEL -> colors.primary to stringResource(R.string.status_loading)
+        EngineState.TRANSCRIBING -> colors.primary to stringResource(R.string.status_working)
+        EngineState.NO_MODEL -> colors.onSurfaceVariant to stringResource(R.string.status_setup)
+        EngineState.ERROR -> colors.error to stringResource(R.string.status_error)
+        EngineState.IDLE -> colors.onSurfaceVariant to stringResource(R.string.status_idle)
     }
     Row(
         modifier = Modifier
@@ -981,11 +983,13 @@ private fun EngineSegmentedControl(
         "gemini", "groq" -> "cloud"
         else -> "whisper"
     }
-    val segments = remember(offlineShortName, hasCloudKey) {
+    val liveLabel = stringResource(R.string.engine_live)
+    val cloudLabel = stringResource(R.string.engine_cloud)
+    val segments = remember(offlineShortName, hasCloudKey, liveLabel, cloudLabel) {
         buildList {
-            add("live" to "Live")
+            add("live" to liveLabel)
             add("whisper" to offlineShortName)
-            if (hasCloudKey) add("cloud" to "Cloud")
+            if (hasCloudKey) add("cloud" to cloudLabel)
         }
     }
 
@@ -1292,7 +1296,7 @@ private fun SettingsSheetContent(
     ) {
         item(key = "header") {
             Text(
-                text = "Settings",
+                text = stringResource(R.string.settings_title),
                 style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
                 color = colors.onSurface,
                 modifier = Modifier.padding(horizontal = 4.dp)
@@ -1301,8 +1305,10 @@ private fun SettingsSheetContent(
 
         // Segmented Engine Tabs (NO heavy AnimatedContent = zero lag!)
         item(key = "engine_tabs") {
-            val tabs = remember {
-                listOf("live" to "Live", "whisper" to "Offline", "gemini" to "Gemini", "groq" to "Groq")
+            val liveTab = stringResource(R.string.engine_live)
+            val offlineTab = stringResource(R.string.engine_offline)
+            val tabs = remember(liveTab, offlineTab) {
+                listOf("live" to liveTab, "whisper" to offlineTab, "gemini" to "Gemini", "groq" to "Groq")
             }
             Surface(
                 shape = RoundedCornerShape(12.dp),
@@ -1348,9 +1354,9 @@ private fun SettingsSheetContent(
                             Icon(Icons.Rounded.Bolt, null, tint = colors.primary, modifier = Modifier.size(22.dp))
                             Spacer(Modifier.width(12.dp))
                             Column {
-                                Text("System Live Streaming", style = MaterialTheme.typography.titleSmall, color = colors.onSurface)
+                                Text(stringResource(R.string.settings_live_title), style = MaterialTheme.typography.titleSmall, color = colors.onSurface)
                                 Text(
-                                    "Instant word-by-word Persian & English via Google. Auto-stops after 25s of silence (use TinyFA for silent non-stop dictation).",
+                                    stringResource(R.string.settings_live_desc),
                                     style = MaterialTheme.typography.bodySmall,
                                     color = colors.onSurfaceVariant
                                 )
@@ -1367,7 +1373,7 @@ private fun SettingsSheetContent(
                             Row(verticalAlignment = Alignment.CenterVertically) {
                                 Icon(Icons.Rounded.AutoAwesome, null, tint = colors.primary, modifier = Modifier.size(20.dp))
                                 Spacer(Modifier.width(8.dp))
-                                Text("Google Gemini API", style = MaterialTheme.typography.titleSmall, color = colors.onSurface)
+                                Text(stringResource(R.string.settings_gemini_title), style = MaterialTheme.typography.titleSmall, color = colors.onSurface)
                             }
                             Spacer(Modifier.height(10.dp))
                             OutlinedTextField(
@@ -1387,9 +1393,9 @@ private fun SettingsSheetContent(
                             ) {
                                 Text(
                                     text = when {
-                                        state.isVerifyingGemini -> "Verifying…"
+                                        state.isVerifyingGemini -> stringResource(R.string.settings_verifying)
                                         state.activeGeminiModel != null -> "✓ ${state.activeGeminiModel}"
-                                        state.settings.geminiApiKey.isNotBlank() -> "Key saved"
+                                        state.settings.geminiApiKey.isNotBlank() -> stringResource(R.string.settings_key_saved)
                                         else -> "aistudio.google.com"
                                     },
                                     style = MaterialTheme.typography.labelSmall,
@@ -1399,7 +1405,7 @@ private fun SettingsSheetContent(
                                     enabled = !state.isVerifyingGemini,
                                     onClick = { viewModel.saveGeminiApiKey(keyInput) }
                                 ) {
-                                    Text("Save", color = colors.primary)
+                                    Text(stringResource(R.string.action_save), color = colors.primary)
                                 }
                             }
                         }
@@ -1433,12 +1439,12 @@ private fun SettingsSheetContent(
                                 horizontalArrangement = Arrangement.SpaceBetween
                             ) {
                                 Text(
-                                    text = if (state.settings.groqApiKey.isNotBlank()) "✓ Key saved" else "console.groq.com",
+                                    text = if (state.settings.groqApiKey.isNotBlank()) "✓ ${stringResource(R.string.settings_key_saved)}" else "console.groq.com",
                                     style = MaterialTheme.typography.labelSmall,
                                     color = if (state.settings.groqApiKey.isNotBlank()) colors.tertiary else colors.onSurfaceVariant
                                 )
                                 TextButton(onClick = { viewModel.saveGroqApiKey(keyInput) }) {
-                                    Text("Save", color = colors.primary)
+                                    Text(stringResource(R.string.action_save), color = colors.primary)
                                 }
                             }
                         }
@@ -1447,7 +1453,7 @@ private fun SettingsSheetContent(
             }
             else -> {
                 item(key = "models_label") {
-                    SectionLabel("ON-DEVICE MODELS")
+                    SectionLabel(stringResource(R.string.settings_section_models))
                 }
                 item(key = "models_group") {
                     InsetGroup {
@@ -1487,7 +1493,7 @@ private fun SettingsSheetContent(
                             Row(verticalAlignment = Alignment.CenterVertically) {
                                 Icon(Icons.Rounded.Memory, null, tint = colors.primary, modifier = Modifier.size(18.dp))
                                 Spacer(Modifier.width(8.dp))
-                                Text("CPU Threads", style = MaterialTheme.typography.titleSmall, color = colors.onSurface)
+                                Text(stringResource(R.string.settings_cpu_threads), style = MaterialTheme.typography.titleSmall, color = colors.onSurface)
                             }
                             Spacer(Modifier.height(10.dp))
                             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -1518,7 +1524,7 @@ private fun SettingsSheetContent(
 
         // General Settings — iOS Inset Grouped List
         item(key = "general_label") {
-            SectionLabel("GENERAL")
+            SectionLabel(stringResource(R.string.settings_section_general))
         }
         item(key = "general_group") {
             InsetGroup {
@@ -1544,9 +1550,9 @@ private fun SettingsSheetContent(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Column(modifier = Modifier.weight(1f)) {
-                        Text("Floating Mic", style = MaterialTheme.typography.titleSmall, color = colors.onSurface)
+                        Text(stringResource(R.string.settings_floating_mic), style = MaterialTheme.typography.titleSmall, color = colors.onSurface)
                         Text(
-                            text = if (hasOverlay && hasA11y) "Auto · shows only on inputs" else "Tap to enable over text fields",
+                            text = if (hasOverlay && hasA11y) stringResource(R.string.settings_floating_auto) else stringResource(R.string.settings_floating_tap),
                             style = MaterialTheme.typography.bodySmall,
                             color = if (hasOverlay && hasA11y) colors.tertiary else colors.onSurfaceVariant
                         )
@@ -1583,9 +1589,9 @@ private fun SettingsSheetContent(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Column(modifier = Modifier.weight(1f)) {
-                        Text("Background Battery", style = MaterialTheme.typography.titleSmall, color = colors.onSurface)
+                        Text(stringResource(R.string.settings_battery), style = MaterialTheme.typography.titleSmall, color = colors.onSurface)
                         Text(
-                            text = if (ignoringBattery) "Unrestricted · never killed" else "Tap to prevent system sleep",
+                            text = if (ignoringBattery) stringResource(R.string.settings_battery_ok) else stringResource(R.string.settings_battery_tap),
                             style = MaterialTheme.typography.bodySmall,
                             color = if (ignoringBattery) colors.tertiary else colors.onSurfaceVariant
                         )
@@ -1608,9 +1614,13 @@ private fun SettingsSheetContent(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.SpaceBetween
                 ) {
-                    Text("Theme", style = MaterialTheme.typography.titleSmall, color = colors.onSurface)
+                    Text(stringResource(R.string.settings_theme), style = MaterialTheme.typography.titleSmall, color = colors.onSurface)
                     Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                        listOf("system" to "Auto", "dark" to "Dark", "light" to "Light").forEach { (id, label) ->
+                        listOf(
+                            "system" to stringResource(R.string.theme_auto),
+                            "dark" to stringResource(R.string.theme_dark),
+                            "light" to stringResource(R.string.theme_light)
+                        ).forEach { (id, label) ->
                             val selected = state.settings.themeMode == id
                             Box(
                                 modifier = Modifier
@@ -1632,7 +1642,7 @@ private fun SettingsSheetContent(
                 InsetDivider()
 
                 SettingInsetToggle(
-                    title = "Auto-Copy Transcript",
+                    title = stringResource(R.string.settings_auto_copy),
                     checked = state.settings.autoCopy,
                     onCheckedChange = { viewModel.setAutoCopy(it) }
                 )
@@ -1640,7 +1650,7 @@ private fun SettingsSheetContent(
                 InsetDivider()
 
                 SettingInsetToggle(
-                    title = "Dynamic Wallpaper Color",
+                    title = stringResource(R.string.settings_dynamic_color),
                     checked = state.settings.useDynamicColor,
                     onCheckedChange = { viewModel.setUseDynamicColor(it) }
                 )
@@ -1648,7 +1658,7 @@ private fun SettingsSheetContent(
                 InsetDivider()
 
                 SettingInsetToggle(
-                    title = "Anonymous Analytics",
+                    title = stringResource(R.string.settings_analytics),
                     checked = state.settings.analyticsEnabled,
                     onCheckedChange = { viewModel.setAnalyticsEnabled(it) }
                 )
@@ -1657,7 +1667,7 @@ private fun SettingsSheetContent(
 
         // Open-source & Updates section
         item(key = "about_label") {
-            SectionLabel("ABOUT")
+            SectionLabel(stringResource(R.string.settings_section_about))
         }
         item(key = "about_group") {
             val versionName = remember {
@@ -1678,8 +1688,8 @@ private fun SettingsSheetContent(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Column(modifier = Modifier.weight(1f)) {
-                        Text("Check for Updates", style = MaterialTheme.typography.titleSmall, color = colors.onSurface)
-                        Text("Version $versionName · GitHub Releases", style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
+                        Text(stringResource(R.string.settings_check_updates), style = MaterialTheme.typography.titleSmall, color = colors.onSurface)
+                        Text(stringResource(R.string.settings_version_fmt, versionName), style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
                     }
                     Icon(Icons.Rounded.ChevronRight, null, tint = colors.onSurfaceVariant, modifier = Modifier.size(18.dp))
                 }
@@ -1698,7 +1708,7 @@ private fun SettingsSheetContent(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Column(modifier = Modifier.weight(1f)) {
-                        Text("Source Code (GitHub)", style = MaterialTheme.typography.titleSmall, color = colors.onSurface)
+                        Text(stringResource(R.string.settings_source_code), style = MaterialTheme.typography.titleSmall, color = colors.onSurface)
                         Text(AppConfig.GITHUB_REPO, style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
                     }
                     Icon(Icons.Rounded.ChevronRight, null, tint = colors.onSurfaceVariant, modifier = Modifier.size(18.dp))
@@ -1720,8 +1730,8 @@ private fun SettingsSheetContent(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Column(modifier = Modifier.weight(1f)) {
-                            Text("Telegram Channel", style = MaterialTheme.typography.titleSmall, color = colors.onSurface)
-                            Text("Updates & community", style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
+                            Text(stringResource(R.string.settings_telegram_channel), style = MaterialTheme.typography.titleSmall, color = colors.onSurface)
+                            Text(stringResource(R.string.settings_telegram_sub), style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
                         }
                         Icon(Icons.Rounded.ChevronRight, null, tint = colors.onSurfaceVariant, modifier = Modifier.size(18.dp))
                     }
@@ -1904,7 +1914,7 @@ private fun LanguageSheetContent(
             .navigationBarsPadding()
     ) {
         Text(
-            text = "Language",
+            text = stringResource(R.string.language_title),
             style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
             color = colors.onSurface,
             modifier = Modifier.padding(horizontal = 4.dp, vertical = 4.dp)
@@ -1963,13 +1973,13 @@ private fun HistorySheetContent(
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
             Text(
-                text = "History (${items.size})",
+                text = stringResource(R.string.history_title_fmt, items.size),
                 style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
                 color = colors.onSurface
             )
             if (items.isNotEmpty()) {
                 TextButton(onClick = onClearAll) {
-                    Text("Clear All", color = colors.error)
+                    Text(stringResource(R.string.history_clear_all), color = colors.error)
                 }
             }
         }
@@ -1982,7 +1992,7 @@ private fun HistorySheetContent(
                     .height(140.dp),
                 contentAlignment = Alignment.Center
             ) {
-                Text("No transcriptions yet", color = colors.onSurfaceVariant)
+                Text(stringResource(R.string.history_empty), color = colors.onSurfaceVariant)
             }
         } else {
             LazyColumn(

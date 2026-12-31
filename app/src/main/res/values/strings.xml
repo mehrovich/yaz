@@ -1,4 +1,107 @@
 <resources>
     <string name="app_name">Yaz</string>
     <string name="accessibility_service_desc">Shows the floating Yaz mic bubble when a text input is focused and inserts dictated text directly.</string>
+
+    <!-- Onboarding: Step 1 (Permissions) -->
+    <string name="onboarding_setup_title">Quick Setup</string>
+    <string name="onboarding_setup_subtitle">Tap each item below and follow the steps to enable it. You\'ll automatically return here once granted.</string>
+    <string name="perm_mic_title">Microphone</string>
+    <string name="perm_mic_guide">1. Tap here  2. Choose \'While using the app\' so Yaz can hear your voice.</string>
+    <string name="perm_notif_title">Notifications</string>
+    <string name="perm_notif_guide">1. Tap here  2. Tap \'Allow\' to keep the floating mic running in the background.</string>
+    <string name="perm_overlay_title">Display over other apps</string>
+    <string name="perm_overlay_guide">1. Find \'Yaz\' in the list  2. Toggle it ON  3. Press Back to return here.</string>
+    <string name="perm_battery_title">Unrestricted Battery</string>
+    <string name="perm_battery_guide">1. Tap \'Allow\' in the popup (or choose \'Unrestricted\') so the system never stops Yaz.</string>
+    <string name="perm_a11y_title">Auto Floating Mic</string>
+    <string name="perm_a11y_guide">1. Open \'Installed apps\'  2. Select \'Yaz Floating Mic\'  3. Toggle it ON  4. Tap \'Allow\', then press Back.</string>
+    <string name="onboarding_continue">Continue</string>
+    <string name="onboarding_enable_more_one">Enable %1$d more permission</string>
+    <string name="onboarding_enable_more_other">Enable %1$d more permissions</string>
+
+    <!-- Onboarding: Step 2 (Models) -->
+    <string name="onboarding_models_title">Choose a Model</string>
+    <string name="onboarding_models_subtitle">Download an offline model to continue. We recommend Telegram\'s TinyASR Persian for fast, tiny, reliable dictation.</string>
+    <string name="onboarding_recommended_badge">RECOMMENDED · %1$s</string>
+    <string name="onboarding_installed_recommended">INSTALLED · RECOMMENDED</string>
+    <string name="onboarding_start">Start Using Yaz</string>
+    <string name="onboarding_downloading">Downloading model…</string>
+    <string name="onboarding_download_required">Download a model to continue</string>
+
+    <!-- Post-onboarding Floating Mic Guide -->
+    <string name="guide_floating_title">Floating Mic is Active</string>
+    <string name="guide_floating_body">Open any app (Telegram, WhatsApp, Notes…), tap a text input, then tap the floating Yaz mic to speak and insert text automatically.</string>
+    <string name="guide_show_mic_now">Show Mic Now</string>
+    <string name="guide_got_it">Got it</string>
+
+    <!-- Home Screen -->
+    <string name="status_ready">Ready</string>
+    <string name="status_recording">Recording</string>
+    <string name="status_loading">Loading</string>
+    <string name="status_working">Working</string>
+    <string name="status_setup">Setup</string>
+    <string name="status_error">Error</string>
+    <string name="status_idle">Idle</string>
+    <string name="engine_live">Live</string>
+    <string name="engine_offline">Offline</string>
+    <string name="engine_cloud">Cloud</string>
+    <string name="banner_allow_overlay">Allow overlay to show mic over apps</string>
+    <string name="banner_enable_a11y">Enable Auto-Mic for text inputs</string>
+    <string name="finishing">Finishing…</string>
+    <string name="listening">Listening…</string>
+    <string name="download_model_to_start">Download a model to start</string>
+    <string name="browse_models">Browse Models</string>
+    <string name="recent">Recent</string>
+    <string name="tap_mic_to_speak">Tap mic to speak</string>
+    <string name="hint_live">Instant streaming · Persian &amp; English</string>
+    <string name="hint_gemini">Gemini AI · Smart punctuation</string>
+    <string name="hint_groq">Groq Whisper Turbo · Cloud fast</string>
+    <string name="hint_on_device">On-device · %1$s</string>
+    <string name="action_copy">Copy</string>
+    <string name="action_share">Share</string>
+    <string name="action_clear">Clear</string>
+    <string name="action_new">New</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_save">Save</string>
+    <string name="toast_auto_mode">Auto mode: shows only on inputs</string>
+    <string name="toast_mic_hidden">Floating mic hidden</string>
+    <string name="toast_mic_pinned">Floating mic pinned</string>
+    <string name="toast_mic_pinned_drag">Floating mic pinned — drag it anywhere!</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_live_title">System Live Streaming</string>
+    <string name="settings_live_desc">Instant word-by-word Persian &amp; English via Google. Auto-stops after 25s of silence (use TinyFA for silent non-stop dictation).</string>
+    <string name="settings_gemini_title">Google Gemini API</string>
+    <string name="settings_groq_title">Groq Whisper Turbo</string>
+    <string name="settings_verifying">Verifying…</string>
+    <string name="settings_key_saved">Key saved</string>
+    <string name="settings_section_models">ON-DEVICE MODELS</string>
+    <string name="settings_cpu_threads">CPU Threads</string>
+    <string name="settings_section_general">GENERAL</string>
+    <string name="settings_floating_mic">Floating Mic</string>
+    <string name="settings_floating_auto">Auto · shows only on inputs</string>
+    <string name="settings_floating_tap">Tap to enable over text fields</string>
+    <string name="settings_battery">Background Battery</string>
+    <string name="settings_battery_ok">Unrestricted · never killed</string>
+    <string name="settings_battery_tap">Tap to prevent system sleep</string>
+    <string name="settings_theme">Theme</string>
+    <string name="theme_auto">Auto</string>
+    <string name="theme_dark">Dark</string>
+    <string name="theme_light">Light</string>
+    <string name="settings_auto_copy">Auto-Copy Transcript</string>
+    <string name="settings_dynamic_color">Dynamic Wallpaper Color</string>
+    <string name="settings_analytics">Anonymous Analytics</string>
+    <string name="settings_section_about">ABOUT</string>
+    <string name="settings_check_updates">Check for Updates</string>
+    <string name="settings_version_fmt">Version %1$s · GitHub Releases</string>
+    <string name="settings_source_code">Source Code (GitHub)</string>
+    <string name="settings_telegram_channel">Telegram Channel</string>
+    <string name="settings_telegram_sub">Updates &amp; community</string>
+
+    <!-- Language & History Sheets -->
+    <string name="language_title">Language</string>
+    <string name="history_title_fmt">History (%1$d)</string>
+    <string name="history_clear_all">Clear All</string>
+    <string name="history_empty">No transcriptions yet</string>
 </resources>
