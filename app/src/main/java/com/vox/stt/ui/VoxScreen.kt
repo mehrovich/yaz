@@ -45,7 +45,7 @@ import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material.icons.rounded.Bolt
 import androidx.compose.material.icons.rounded.Check
-import androidx.compose.material.icons.rounded.ChevronRight
+import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.ContentCopy
 import androidx.compose.material.icons.rounded.DeleteOutline
@@ -336,7 +336,7 @@ fun VoxScreen(
                             modifier = Modifier.weight(1f)
                         )
                         Icon(
-                            Icons.Rounded.ChevronRight,
+                            Icons.AutoMirrored.Rounded.KeyboardArrowRight,
                             contentDescription = null,
                             tint = colors.onPrimaryContainer.copy(alpha = 0.7f),
                             modifier = Modifier.size(18.dp)
@@ -1558,7 +1558,7 @@ private fun SettingsSheetContent(
                         )
                     }
                     Icon(
-                        Icons.Rounded.ChevronRight,
+                        Icons.AutoMirrored.Rounded.KeyboardArrowRight,
                         contentDescription = null,
                         tint = colors.onSurfaceVariant,
                         modifier = Modifier.size(18.dp)
@@ -1597,7 +1597,7 @@ private fun SettingsSheetContent(
                         )
                     }
                     Icon(
-                        Icons.Rounded.ChevronRight,
+                        Icons.AutoMirrored.Rounded.KeyboardArrowRight,
                         contentDescription = null,
                         tint = colors.onSurfaceVariant,
                         modifier = Modifier.size(18.dp)
@@ -1691,7 +1691,7 @@ private fun SettingsSheetContent(
                         Text(stringResource(R.string.settings_check_updates), style = MaterialTheme.typography.titleSmall, color = colors.onSurface)
                         Text(stringResource(R.string.settings_version_fmt, versionName), style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
                     }
-                    Icon(Icons.Rounded.ChevronRight, null, tint = colors.onSurfaceVariant, modifier = Modifier.size(18.dp))
+                    Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, null, tint = colors.onSurfaceVariant, modifier = Modifier.size(18.dp))
                 }
 
                 InsetDivider()
@@ -1711,7 +1711,7 @@ private fun SettingsSheetContent(
                         Text(stringResource(R.string.settings_source_code), style = MaterialTheme.typography.titleSmall, color = colors.onSurface)
                         Text(AppConfig.GITHUB_REPO, style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
                     }
-                    Icon(Icons.Rounded.ChevronRight, null, tint = colors.onSurfaceVariant, modifier = Modifier.size(18.dp))
+                    Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, null, tint = colors.onSurfaceVariant, modifier = Modifier.size(18.dp))
                 }
 
                 if (AppConfig.TELEGRAM_CHANNEL_URL.isNotBlank()) {
@@ -1733,7 +1733,7 @@ private fun SettingsSheetContent(
                             Text(stringResource(R.string.settings_telegram_channel), style = MaterialTheme.typography.titleSmall, color = colors.onSurface)
                             Text(stringResource(R.string.settings_telegram_sub), style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
                         }
-                        Icon(Icons.Rounded.ChevronRight, null, tint = colors.onSurfaceVariant, modifier = Modifier.size(18.dp))
+                        Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, null, tint = colors.onSurfaceVariant, modifier = Modifier.size(18.dp))
                     }
                 }
             }
