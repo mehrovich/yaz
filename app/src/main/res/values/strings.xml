@@ -1,26 +1,26 @@
 <resources>
-    <string name="app_name">Yaz</string>
-    <string name="accessibility_service_desc">Shows the floating Yaz mic bubble when a text input is focused and inserts dictated text directly.</string>
+    <string name="app_name">Yazdum</string>
+    <string name="accessibility_service_desc">Shows the floating Yazdum mic bubble when a text input is focused and inserts dictated text directly.</string>
 
     <!-- Onboarding: Step 1 (Permissions) -->
     <string name="onboarding_setup_title">Quick Setup</string>
     <string name="onboarding_setup_subtitle">Tap each item below and follow the steps to enable it. You\'ll automatically return here once granted.</string>
     <string name="perm_mic_title">Microphone</string>
-    <string name="perm_mic_guide">1. Tap here  2. Choose \'While using the app\' so Yaz can hear your voice.</string>
+    <string name="perm_mic_guide">1. Tap here  2. Choose \'While using the app\' so Yazdum can hear your voice.</string>
     <string name="perm_notif_title">Notifications</string>
     <string name="perm_notif_guide">1. Tap here  2. Tap \'Allow\' to keep the floating mic running in the background.</string>
     <string name="perm_overlay_title">Display over other apps</string>
-    <string name="perm_overlay_guide">1. Find \'Yaz\' in the list  2. Toggle it ON  3. Press Back to return here.</string>
+    <string name="perm_overlay_guide">1. Find \'Yazdum\' in the list  2. Toggle it ON  3. Press Back to return here.</string>
     <string name="perm_battery_title">Unrestricted Battery</string>
-    <string name="perm_battery_guide">1. Tap \'Allow\' in the popup (or choose \'Unrestricted\') so the system never stops Yaz.</string>
+    <string name="perm_battery_guide">1. Tap \'Allow\' in the popup (or choose \'Unrestricted\') so the system never stops Yazdum.</string>
     <string name="perm_a11y_title">Auto Floating Mic (Optional)</string>
-    <string name="perm_a11y_guide">1. Open \'Installed apps\'  2. Select \'Yaz Floating Mic\'  3. Toggle it ON  4. Tap \'Allow\', then press Back.</string>
+    <string name="perm_a11y_guide">1. Open \'Installed apps\'  2. Select \'Yazdum Floating Mic\'  3. Toggle it ON  4. Tap \'Allow\', then press Back.</string>
     <string name="perm_restricted_title">Locked? Unlock restricted settings (Android 13+)</string>
     <string name="perm_restricted_guide">Tap to open App Info → tap ⋮ menu (or scroll down) → Allow restricted settings → confirm with PIN/fingerprint, then retry above.</string>
     <string name="perm_autostart_title">AutoStart (Xiaomi / HyperOS)</string>
-    <string name="perm_autostart_guide">Find \'Yaz\' and turn AutoStart ON (and lock Yaz in Recents) so Xiaomi stops killing the floating mic when you close apps.</string>
+    <string name="perm_autostart_guide">Find \'Yazdum\' and turn AutoStart ON (and lock Yazdum in Recents) so Xiaomi stops killing the floating mic when you close apps.</string>
     <string name="settings_autostart">Background AutoStart</string>
-    <string name="settings_autostart_desc">Prevents Xiaomi/HyperOS from killing Yaz after clearing Recents</string>
+    <string name="settings_autostart_desc">Prevents Xiaomi/HyperOS from killing Yazdum after clearing Recents</string>
     <string name="banner_a11y_stopped">System stopped Auto-Mic — enable AutoStart or toggle off &amp; on</string>
     <string name="onboarding_continue">Continue</string>
     <string name="onboarding_enable_more_one">Enable %1$d more permission</string>
@@ -31,13 +31,13 @@
     <string name="onboarding_models_subtitle">Download an offline model to continue. We recommend Telegram\'s TinyASR Persian for fast, tiny, reliable dictation.</string>
     <string name="onboarding_recommended_badge">RECOMMENDED · %1$s</string>
     <string name="onboarding_installed_recommended">INSTALLED · RECOMMENDED</string>
-    <string name="onboarding_start">Start Using Yaz</string>
+    <string name="onboarding_start">Start Using Yazdum</string>
     <string name="onboarding_downloading">Downloading model…</string>
     <string name="onboarding_download_required">Download a model to continue</string>
 
     <!-- Post-onboarding Floating Mic Guide -->
     <string name="guide_floating_title">Floating Mic is Active</string>
-    <string name="guide_floating_body">Open any app (Telegram, WhatsApp, Notes…), tap a text input, then tap the floating Yaz mic to speak and insert text automatically.</string>
+    <string name="guide_floating_body">Open any app (Telegram, WhatsApp, Notes…), tap a text input, then tap the floating Yazdum mic to speak and insert text automatically.</string>
     <string name="guide_show_mic_now">Show Mic Now</string>
     <string name="guide_got_it">Got it</string>
 
@@ -66,10 +66,12 @@
     <string name="hint_on_device">On-device · %1$s</string>
     <string name="action_copy">Copy</string>
     <string name="action_share">Share</string>
+    <string name="action_continue">Continue</string>
     <string name="action_clear">Clear</string>
     <string name="action_new">New</string>
     <string name="action_delete">Delete</string>
     <string name="action_save">Save</string>
+    <string name="privacy_offline_badge">100% Offline · No Data Sent</string>
     <string name="toast_auto_mode">Auto mode: shows only on inputs</string>
     <string name="toast_mic_hidden">Floating mic hidden</string>
     <string name="toast_mic_pinned">Floating mic pinned</string>
@@ -98,7 +100,6 @@
     <string name="theme_light">Light</string>
     <string name="settings_auto_copy">Auto-Copy Transcript</string>
     <string name="settings_dynamic_color">Dynamic Wallpaper Color</string>
-    <string name="settings_analytics">Anonymous Analytics</string>
     <string name="settings_section_about">ABOUT</string>
     <string name="settings_check_updates">Check for Updates</string>
     <string name="settings_version_fmt">Version %1$s · GitHub Releases</string>

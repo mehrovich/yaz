@@ -9,7 +9,6 @@ import androidx.compose.runtime.Immutable
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.vox.stt.audio.AudioEngine
-import com.vox.stt.data.Analytics
 import com.vox.stt.data.AppSettings
 import com.vox.stt.data.LocalStore
 import com.vox.stt.data.ModelArch
@@ -74,13 +73,12 @@ data class VoxUiState(
 class VoxViewModel(application: Application) : AndroidViewModel(application) {
 
     private val store = LocalStore(application)
-    private val analytics = Analytics(application)
     private val modelManager = ModelManager(application)
     private val audioEngine = AudioEngine()
-    private val whisperEngine = WhisperEngine()
-    private val tinyAsrEngine = TinyAsrEngine()
+    private val whisperEngine get() = com.vox.stt.engine.EngineHolder.whisperEngine
+    private val tinyAsrEngine get() = com.vox.stt.engine.EngineHolder.tinyAsrEngine
     private val liveEngine = LiveSpeechEngine(application)
-    private val cloudEngine = CloudSpeechEngine()
+    private val cloudEngine get() = com.vox.stt.engine.EngineHolder.cloudEngine
 
     // Unified timer & live waveform ring for both Live and Whisper engines
     private val _elapsedMs = MutableStateFlow(0L)
@@ -120,10 +118,19 @@ class VoxViewModel(application: Application) : AndroidViewModel(application) {
     private var liveStartMs: Long = 0L
 
     private var accumulatedText = StringBuilder()
+    private var appendPrefix: String = ""
     private var accumulatedAudioSec = 0f
     private var accumulatedInferMs = 0L
     private var tinyAsrStartMs = 0L
     private var isTinyAsrSessionActive = false
+
+    private fun mergeWithPrefix(newText: String): String {
+        val cleanNew = newText.trim()
+        if (appendPrefix.isEmpty()) return cleanNew
+        if (cleanNew.isEmpty()) return appendPrefix
+        val sep = if (appendPrefix.endsWith(" ") || appendPrefix.endsWith("\n")) "" else " "
+        return "$appendPrefix$sep$cleanNew"
+    }
 
     private var downloadJob: Job? = null
     private var loadJob: Job? = null
@@ -151,8 +158,6 @@ class VoxViewModel(application: Application) : AndroidViewModel(application) {
             selectedModelId = effectiveModelId
         )
         store.saveSettings(settings)
-        analytics.enabled = settings.analyticsEnabled
-        analytics.track("app_open", mapOf("engine" to settings.engineMode))
 
         _uiState.update {
             it.copy(
@@ -287,13 +292,16 @@ class VoxViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
-    fun toggleRecording() {
+    fun toggleRecording(append: Boolean = false) {
         val mode = _uiState.value.settings.engineMode
         when (_uiState.value.engineState) {
-            EngineState.READY -> when (mode) {
-                "live" -> startLiveRecording()
-                "gemini", "groq" -> startCloudRecording()
-                else -> startWhisperRecording()
+            EngineState.READY -> {
+                appendPrefix = if (append) _uiState.value.transcript.trim() else ""
+                when (mode) {
+                    "live" -> startLiveRecording()
+                    "gemini", "groq" -> startCloudRecording()
+                    else -> startWhisperRecording()
+                }
             }
             EngineState.RECORDING -> when (mode) {
                 "live" -> stopLiveRecording()
@@ -328,7 +336,7 @@ class VoxViewModel(application: Application) : AndroidViewModel(application) {
             it.copy(
                 engineState = EngineState.RECORDING,
                 statusMessage = if (settings.engineMode == "gemini") "Listening (Gemini)…" else "Listening (Groq)…",
-                transcript = "",
+                transcript = appendPrefix,
                 isPreviewText = false,
                 lastMetrics = null
             )
@@ -365,9 +373,11 @@ class VoxViewModel(application: Application) : AndroidViewModel(application) {
                     )
                 }
 
+                val merged = mergeWithPrefix(res.text)
+                appendPrefix = ""
                 if (res.text.isNotEmpty()) {
                     val item = TranscriptionItem(
-                        text = res.text,
+                        text = merged,
                         audioDurationSec = res.metrics.audioDurationSec,
                         inferenceTimeMs = res.metrics.inferenceTimeMs,
                         modelId = res.metrics.modelId,
@@ -375,17 +385,17 @@ class VoxViewModel(application: Application) : AndroidViewModel(application) {
                     )
                     val updatedHistory = (listOf(item) + _uiState.value.history).take(100)
                     store.saveHistory(updatedHistory)
-                    if (settings.autoCopy) copyTextToClipboard(res.text)
+                    if (settings.autoCopy) copyTextToClipboard(merged)
 
                     _uiState.update {
                         it.copy(
                             engineState = EngineState.READY,
                             statusMessage = if (isGemini) "Gemini 2.5 Flash ready" else "Groq Whisper Turbo ready",
-                            transcript = res.text,
+                            transcript = merged,
                             isPreviewText = false,
                             lastMetrics = res.metrics,
                             history = updatedHistory,
-                            toastMessage = if (settings.autoCopy) "Copied to clipboard" else null
+                            toastMessage = null
                         )
                     }
                 } else {
@@ -413,7 +423,7 @@ class VoxViewModel(application: Application) : AndroidViewModel(application) {
 
     private fun startLiveRecording() {
         val settings = _uiState.value.settings
-        accumulatedText = StringBuilder()
+        accumulatedText = StringBuilder(appendPrefix)
         synchronized(liveWaveLock) { liveWaveRing.fill(0f) }
         liveAmp = 0f
         liveStartMs = SystemClock.elapsedRealtime()
@@ -431,7 +441,7 @@ class VoxViewModel(application: Application) : AndroidViewModel(application) {
             it.copy(
                 engineState = EngineState.RECORDING,
                 statusMessage = "Listening live…",
-                transcript = "",
+                transcript = appendPrefix,
                 isPreviewText = false,
                 lastMetrics = null
             )
@@ -535,7 +545,7 @@ class VoxViewModel(application: Application) : AndroidViewModel(application) {
                     isPreviewText = false,
                     lastMetrics = metrics,
                     history = updatedHistory,
-                    toastMessage = if (settings.autoCopy) "Copied to clipboard" else null
+                    toastMessage = null
                 )
             }
         } else {
@@ -561,7 +571,7 @@ class VoxViewModel(application: Application) : AndroidViewModel(application) {
             it.copy(
                 engineState = EngineState.RECORDING,
                 statusMessage = "Listening offline (TinyASR)…",
-                transcript = "",
+                transcript = appendPrefix,
                 isPreviewText = false,
                 lastMetrics = null
             )
@@ -611,7 +621,7 @@ class VoxViewModel(application: Application) : AndroidViewModel(application) {
                 batchSamples = 0
 
                 val update = runCatching { tinyAsrEngine.push(merged) }.getOrNull() ?: continue
-                val text = update.fullText
+                val text = mergeWithPrefix(update.fullText)
                 if (text.isNotEmpty()) {
                     _uiState.update {
                         it.copy(
@@ -671,7 +681,8 @@ class VoxViewModel(application: Application) : AndroidViewModel(application) {
                 channel?.close()
                 streamConsumerJob?.join()
                 val result = tinyAsrEngine.finish()
-                val finalText = result.fullText.trim()
+                val finalText = mergeWithPrefix(result.fullText)
+                appendPrefix = ""
                 val settings = _uiState.value.settings
                 val inferMs = (SystemClock.elapsedRealtime() - finishStartMs).coerceAtLeast(1L)
                 val metrics = TranscriptionMetrics(
@@ -700,7 +711,7 @@ class VoxViewModel(application: Application) : AndroidViewModel(application) {
                             isPreviewText = false,
                             lastMetrics = metrics,
                             history = updatedHistory,
-                            toastMessage = if (settings.autoCopy) "Copied to clipboard" else null
+                            toastMessage = null
                         )
                     }
                 } else {
@@ -735,7 +746,7 @@ class VoxViewModel(application: Application) : AndroidViewModel(application) {
             return
         }
         isTinyAsrSessionActive = false
-        accumulatedText = StringBuilder()
+        accumulatedText = StringBuilder(appendPrefix)
         accumulatedAudioSec = 0f
         accumulatedInferMs = 0L
 
@@ -759,7 +770,7 @@ class VoxViewModel(application: Application) : AndroidViewModel(application) {
             it.copy(
                 engineState = EngineState.RECORDING,
                 statusMessage = "Listening offline…",
-                transcript = "",
+                transcript = appendPrefix,
                 isPreviewText = false,
                 lastMetrics = null
             )
@@ -900,7 +911,7 @@ class VoxViewModel(application: Application) : AndroidViewModel(application) {
                             isPreviewText = false,
                             lastMetrics = metrics,
                             history = updatedHistory,
-                            toastMessage = if (settings.autoCopy) "Copied to clipboard" else null
+                            toastMessage = null
                         )
                     }
                 } else {
@@ -932,7 +943,6 @@ class VoxViewModel(application: Application) : AndroidViewModel(application) {
         ) return
         val updated = _uiState.value.settings.copy(engineMode = mode)
         store.saveSettings(updated)
-        analytics.track("engine_selected", mapOf("engine" to mode))
         _uiState.update { it.copy(settings = updated) }
         prepareActiveEngine()
     }
@@ -993,13 +1003,6 @@ class VoxViewModel(application: Application) : AndroidViewModel(application) {
 
     fun setUseDynamicColor(enabled: Boolean) {
         val updated = _uiState.value.settings.copy(useDynamicColor = enabled)
-        store.saveSettings(updated)
-        _uiState.update { it.copy(settings = updated) }
-    }
-
-    fun setAnalyticsEnabled(enabled: Boolean) {
-        analytics.enabled = enabled
-        val updated = _uiState.value.settings.copy(analyticsEnabled = enabled)
         store.saveSettings(updated)
         _uiState.update { it.copy(settings = updated) }
     }
@@ -1105,7 +1108,6 @@ class VoxViewModel(application: Application) : AndroidViewModel(application) {
                     }
                 }
                 val installed = modelManager.installedModelIds()
-                analytics.track("model_downloaded", mapOf("model" to spec.id))
                 _uiState.update {
                     it.copy(
                         installedModels = installed,
@@ -1150,7 +1152,14 @@ class VoxViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
+    fun updateTranscript(newText: String) {
+        _uiState.update {
+            it.copy(transcript = newText, isPreviewText = false)
+        }
+    }
+
     fun clearTranscript() {
+        appendPrefix = ""
         _uiState.update {
             it.copy(transcript = "", lastMetrics = null, isPreviewText = false)
         }
@@ -1184,10 +1193,7 @@ class VoxViewModel(application: Application) : AndroidViewModel(application) {
     fun copyTextToClipboard(text: String) {
         if (text.isBlank()) return
         val cm = getApplication<Application>().getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-        cm.setPrimaryClip(ClipData.newPlainText("Yaz Transcript", text))
-        if (android.os.Build.VERSION.SDK_INT < android.os.Build.VERSION_CODES.TIRAMISU) {
-            showToast("Copied to clipboard")
-        }
+        cm.setPrimaryClip(ClipData.newPlainText("Yazdum Transcript", text))
     }
 
     fun showToast(msg: String) {
@@ -1205,9 +1211,11 @@ class VoxViewModel(application: Application) : AndroidViewModel(application) {
         streamConsumerJob?.cancel()
         downloadJob?.cancel()
         audioEngine.stop()
-        viewModelScope.launch {
-            whisperEngine.release()
-            tinyAsrEngine.release()
+        if (isTinyAsrSessionActive) {
+            isTinyAsrSessionActive = false
+            viewModelScope.launch {
+                runCatching { tinyAsrEngine.endSession() }
+            }
         }
         super.onCleared()
     }

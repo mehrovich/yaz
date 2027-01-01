@@ -1,6 +1,6 @@
 <resources>
-    <string name="app_name">یاز</string>
-    <string name="accessibility_service_desc">هنگام فوکوس روی هر کادر متنی، آیکون شناور میکروفون یاز را نمایش می‌دهد و متن تبدیل‌شده را مستقیم درج می‌کند.</string>
+    <string name="app_name">Yazdum</string>
+    <string name="accessibility_service_desc">هنگام فوکوس روی هر کادر متنی، آیکون شناور میکروفون Yazdum را نمایش می‌دهد و متن تبدیل‌شده را مستقیم درج می‌کند.</string>
 
     <!-- Onboarding: Step 1 (Permissions) -->
     <string name="onboarding_setup_title">راه‌اندازی سریع</string>
@@ -10,17 +10,17 @@
     <string name="perm_notif_title">اعلان‌ها</string>
     <string name="perm_notif_guide">۱. اینجا بزنید  ۲. \u2066«Allow»\u2069 (اجازه دادن) را بزنید تا سرویس شناور در پس‌زمینه فعال بماند.</string>
     <string name="perm_overlay_title">نمایش روی سایر برنامه‌ها</string>
-    <string name="perm_overlay_guide">۱. در لیست \u2066«Yaz»\u2069 را پیدا کنید  ۲. کلیدش را روشن کنید  ۳. دکمه بازگشت را بزنید.</string>
+    <string name="perm_overlay_guide">۱. در لیست \u2066«Yazdum»\u2069 را پیدا کنید  ۲. کلیدش را روشن کنید  ۳. دکمه بازگشت را بزنید.</string>
     <string name="perm_battery_title">باتری نامحدود</string>
-    <string name="perm_battery_guide">۱. در پنجره بازشده \u2066«Allow»\u2069 یا \u2066«Unrestricted»\u2069 را بزنید تا سیستم یاز را نبندد.</string>
+    <string name="perm_battery_guide">۱. در پنجره بازشده \u2066«Allow»\u2069 یا \u2066«Unrestricted»\u2069 را بزنید تا سیستم Yazdum را نبندد.</string>
     <string name="perm_a11y_title">آیکون شناور خودکار (اختیاری)</string>
-    <string name="perm_a11y_guide">۱. وارد \u2066«Installed apps»\u2069 شوید  ۲. \u2066«Yaz Floating Mic»\u2069 را بزنید  ۳. روشنش کنید و \u2066«Allow»\u2069 بزنید، سپس برگردید.</string>
+    <string name="perm_a11y_guide">۱. وارد \u2066«Installed apps»\u2069 شوید  ۲. \u2066«Yazdum Floating Mic»\u2069 را بزنید  ۳. روشنش کنید و \u2066«Allow»\u2069 بزنید، سپس برگردید.</string>
     <string name="perm_restricted_title">قفل است؟ فعال‌سازی تنظیمات محدودشده (اندروید ۱۳+)</string>
     <string name="perm_restricted_guide">برای باز کردن اطلاعات برنامه بزنید ← روی منوی سه‌نقطه (⋮) یا پایین صفحه بروید ← \u2066«Allow restricted settings»\u2069 را تایید کنید و دوباره تلاش کنید.</string>
     <string name="perm_autostart_title">شروع خودکار (شیائومی / HyperOS)</string>
-    <string name="perm_autostart_guide">\u2066«Yaz»\u2069 را در لیست پیدا کرده و شروع خودکار را روشن کنید (و برنامه را در اخیر قفل کنید) تا با بستن برنامه‌ها بسته نشود.</string>
+    <string name="perm_autostart_guide">\u2066«Yazdum»\u2069 را در لیست پیدا کرده و شروع خودکار را روشن کنید (و برنامه را در اخیر قفل کنید) تا با بستن برنامه‌ها بسته نشود.</string>
     <string name="settings_autostart">شروع خودکار پس‌زمینه</string>
-    <string name="settings_autostart_desc">جلوگیری از بسته شدن یاز هنگام پاک‌سازی رم در شیائومی/HyperOS</string>
+    <string name="settings_autostart_desc">جلوگیری از بسته شدن Yazdum هنگام پاک‌سازی رم در شیائومی/HyperOS</string>
     <string name="banner_a11y_stopped">سیستم آیکون شناور را متوقف کرد — شروع خودکار را فعال یا دسترسی را خاموش/روشن کنید</string>
     <string name="onboarding_continue">ادامه</string>
     <string name="onboarding_enable_more_one">%1$d دسترسی دیگر را فعال کنید</string>
@@ -31,13 +31,13 @@
     <string name="onboarding_models_subtitle">برای ادامه، یک مدل آفلاین دانلود کنید. مدل TinyASR تلگرام برای تایپ فارسی سریع، کم‌حجم و دقیق پیشنهاد می‌شود.</string>
     <string name="onboarding_recommended_badge">پیشنهادی · %1$s</string>
     <string name="onboarding_installed_recommended">نصب‌شده · پیشنهادی</string>
-    <string name="onboarding_start">شروع کار با یاز</string>
+    <string name="onboarding_start">شروع کار با Yazdum</string>
     <string name="onboarding_downloading">در حال دانلود مدل…</string>
     <string name="onboarding_download_required">برای ادامه یک مدل دانلود کنید</string>
 
     <!-- Post-onboarding Floating Mic Guide -->
     <string name="guide_floating_title">آیکون شناور فعال است</string>
-    <string name="guide_floating_body">وارد هر برنامه‌ای (تلگرام، واتساپ، یادداشت‌ها و…) شوید، روی یک کادر متنی بزنید، بعد آیکون شناور یاز را لمس کنید و صحبت کنید تا متن خودکار تایپ شود.</string>
+    <string name="guide_floating_body">وارد هر برنامه‌ای (تلگرام، واتساپ، یادداشت‌ها و…) شوید، روی یک کادر متنی بزنید، بعد آیکون شناور Yazdum را لمس کنید و صحبت کنید تا متن خودکار تایپ شود.</string>
     <string name="guide_show_mic_now">نمایش الان</string>
     <string name="guide_got_it">متوجه شدم</string>
 
@@ -66,10 +66,12 @@
     <string name="hint_on_device">روی دستگاه · %1$s</string>
     <string name="action_copy">کپی</string>
     <string name="action_share">اشتراک‌گذاری</string>
+    <string name="action_continue">ادامه ضبط</string>
     <string name="action_clear">پاک کردن</string>
     <string name="action_new">جدید</string>
     <string name="action_delete">حذف</string>
     <string name="action_save">ذخیره</string>
+    <string name="privacy_offline_badge">۱۰۰٪ آفلاین · بدون ارسال داده</string>
     <string name="toast_auto_mode">حالت خودکار: فقط روی کادرهای متنی نمایش داده می‌شود</string>
     <string name="toast_mic_hidden">میکروفون شناور پنهان شد</string>
     <string name="toast_mic_pinned">میکروفون شناور پین شد</string>
@@ -98,7 +100,6 @@
     <string name="theme_light">روشن</string>
     <string name="settings_auto_copy">کپی خودکار متن</string>
     <string name="settings_dynamic_color">رنگ پویای تصویر زمینه</string>
-    <string name="settings_analytics">آمار ناشناس</string>
     <string name="settings_section_about">درباره</string>
     <string name="settings_check_updates">بررسی به‌روزرسانی</string>
     <string name="settings_version_fmt">نسخه %1$s · گیت‌هاب</string>

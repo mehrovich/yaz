@@ -130,38 +130,38 @@ class VoxOverlayService : Service() {
         val isDark = (resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) ==
             Configuration.UI_MODE_NIGHT_YES
 
-        // Nothing OS × Telegram matte OLED palette (zero glossy glass, razor-sharp contrast)
+        // Yazdum signature palette synced with Theme.kt (obsidian dark + sky-cyan accent)
         return if (isDark) {
             Palette(
-                cardBg = Color.parseColor("#0E0E0E"),
-                cardBorder = Color.parseColor("#2A2A2A"),
-                innerBg = Color.parseColor("#181818"),
-                onSurface = Color.WHITE,
-                onSurfaceVariant = Color.parseColor("#8A8A8E"),
-                chipBg = Color.parseColor("#222222"),
-                primary = Color.WHITE,
-                onPrimary = Color.BLACK,
-                primaryContainer = Color.parseColor("#242424"),
-                onPrimaryContainer = Color.WHITE,
-                error = Color.parseColor("#D71921"),
-                errorContainer = Color.parseColor("#3A1214"),
-                onErrorContainer = Color.parseColor("#FFB4B8")
+                cardBg = Color.parseColor("#0E131D"),
+                cardBorder = Color.parseColor("#1E293B"),
+                innerBg = Color.parseColor("#141B29"),
+                onSurface = Color.parseColor("#F8FAFC"),
+                onSurfaceVariant = Color.parseColor("#94A3B8"),
+                chipBg = Color.parseColor("#1C2436"),
+                primary = Color.parseColor("#38BDF8"),
+                onPrimary = Color.parseColor("#031926"),
+                primaryContainer = Color.parseColor("#0F293A"),
+                onPrimaryContainer = Color.parseColor("#BAE6FD"),
+                error = Color.parseColor("#EF4444"),
+                errorContainer = Color.parseColor("#3B1216"),
+                onErrorContainer = Color.parseColor("#FCA5A5")
             )
         } else {
             Palette(
                 cardBg = Color.WHITE,
-                cardBorder = Color.parseColor("#E0E0E4"),
-                innerBg = Color.parseColor("#F3F3F5"),
-                onSurface = Color.BLACK,
-                onSurfaceVariant = Color.parseColor("#6B6B70"),
-                chipBg = Color.parseColor("#EBEBEF"),
-                primary = Color.BLACK,
+                cardBorder = Color.parseColor("#E2E8F0"),
+                innerBg = Color.parseColor("#F1F5F9"),
+                onSurface = Color.parseColor("#0F172A"),
+                onSurfaceVariant = Color.parseColor("#475569"),
+                chipBg = Color.parseColor("#E2E8F0"),
+                primary = Color.parseColor("#0284C7"),
                 onPrimary = Color.WHITE,
-                primaryContainer = Color.parseColor("#E5E5E7"),
-                onPrimaryContainer = Color.BLACK,
-                error = Color.parseColor("#D71921"),
-                errorContainer = Color.parseColor("#FFE5E6"),
-                onErrorContainer = Color.parseColor("#8B0E14")
+                primaryContainer = Color.parseColor("#E0F2FE"),
+                onPrimaryContainer = Color.parseColor("#075985"),
+                error = Color.parseColor("#DC2626"),
+                errorContainer = Color.parseColor("#FEE2E2"),
+                onErrorContainer = Color.parseColor("#991B1B")
             )
         }
     }
@@ -171,9 +171,9 @@ class VoxOverlayService : Service() {
     private lateinit var modelManager: ModelManager
     private lateinit var liveEngine: LiveSpeechEngine
     private val audioEngine = AudioEngine()
-    private val whisperEngine = WhisperEngine()
-    private val tinyAsrEngine = TinyAsrEngine()
-    private val cloudEngine = CloudSpeechEngine()
+    private val whisperEngine get() = com.vox.stt.engine.EngineHolder.whisperEngine
+    private val tinyAsrEngine get() = com.vox.stt.engine.EngineHolder.tinyAsrEngine
+    private val cloudEngine get() = com.vox.stt.engine.EngineHolder.cloudEngine
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
     private val handler = Handler(Looper.getMainLooper())
@@ -306,10 +306,6 @@ class VoxOverlayService : Service() {
         removeHoldPill()
         removeEdgeBubbleImmediate()
         liveEngine.destroy()
-        scope.launch {
-            whisperEngine.release()
-            tinyAsrEngine.release()
-        }
         scope.cancel()
         super.onDestroy()
     }
@@ -439,7 +435,7 @@ class VoxOverlayService : Service() {
             PendingIntent.FLAG_IMMUTABLE
         )
         val notif = Notification.Builder(this, CHANNEL_ID)
-            .setContentTitle("Yaz")
+            .setContentTitle("Yazdum")
             .setContentText("Tap floating mic to dictate anywhere")
             .setSmallIcon(R.drawable.ic_notification)
             .setContentIntent(openIntent)
@@ -460,7 +456,7 @@ class VoxOverlayService : Service() {
         val nm = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
         val ch = NotificationChannel(
             CHANNEL_ID,
-            "Yaz",
+            "Yazdum",
             NotificationManager.IMPORTANCE_MIN
         ).apply { setShowBadge(false) }
         nm.createNotificationChannel(ch)
@@ -508,20 +504,21 @@ class VoxOverlayService : Service() {
             background = GradientDrawable().apply {
                 shape = GradientDrawable.OVAL
                 setColor(p.cardBg)
-                setStroke((1.2f * dp).toInt().coerceAtLeast(1), p.cardBorder)
+                setStroke((1.5f * dp).toInt().coerceAtLeast(1), p.primary)
             }
             layoutParams = FrameLayout.LayoutParams(bubbleSize, bubbleSize).apply {
                 gravity = Gravity.CENTER
             }
         }
 
-        // Minimal Nothing-style 5-bar crisp monochrome audio emblem
-        val orbGlyph = LiquidWaveGlyphView(this, p.onSurface).apply {
+        // Yazdum minimal 5-bar sky-cyan audio emblem
+        val orbGlyph = LiquidWaveGlyphView(this, p.primary).apply {
             layoutParams = FrameLayout.LayoutParams(24.dp(), 24.dp()).apply {
                 gravity = Gravity.CENTER
             }
         }
         circle.addView(orbGlyph)
+        container.animate().alpha(0.58f).setStartDelay(4_000L).setDuration(350L).start()
         container.addView(circle)
 
         val edgeMargin = 8.dp()
@@ -710,178 +707,76 @@ class VoxOverlayService : Service() {
         val dp = dm.density
         fun Int.dp() = (this * dp).toInt()
 
+        // Minimal Floating Slim Dock (Yazdum):
+        // Transparent vertical wrapper holding:
+        // 1) Compact auto-scrolling transcript bubble (grows 1..3 lines, then scrolls smoothly with top fade)
+        // 2) Slim full-pill icon dock: [ Close ]  [ ● Wave 00:00 ]  [ Insert ]
         val root = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             alpha = 0f
             scaleX = 0.94f
             scaleY = 0.94f
-            translationY = 26f * dp
-            elevation = 18f * dp
-            setPadding(16.dp(), 14.dp(), 16.dp(), 14.dp())
-            background = GradientDrawable().apply {
-                shape = GradientDrawable.RECTANGLE
-                cornerRadius = 26f * dp
-                setColor(Color.parseColor("#0A0A0A"))
-                setStroke((1f * dp).toInt().coerceAtLeast(1), Color.parseColor("#262626"))
-            }
+            translationY = 20f * dp
+            setBackgroundColor(Color.TRANSPARENT)
         }
 
-        // Top row: red dot + monospace timer   |   single hairline Engine · Lang capsule
-        val header = LinearLayout(this).apply {
-            orientation = LinearLayout.HORIZONTAL
-            gravity = Gravity.CENTER_VERTICAL
-            layoutParams = LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT,
-                LinearLayout.LayoutParams.WRAP_CONTENT
-            )
-        }
-
-        val statusGroup = LinearLayout(this).apply {
-            orientation = LinearLayout.HORIZONTAL
-            gravity = Gravity.CENTER_VERTICAL
-        }
-        statusDotView = View(this).apply {
-            background = GradientDrawable().apply {
-                shape = GradientDrawable.OVAL
-                setColor(p.error)
-            }
-            layoutParams = LinearLayout.LayoutParams(7.dp(), 7.dp()).apply {
-                marginEnd = 8.dp()
-            }
-        }
-        timerTextView = TextView(this).apply {
-            text = "00:00"
-            setTextColor(p.onSurface)
-            textSize = 13f
-            typeface = Typeface.MONOSPACE
-            letterSpacing = 0.08f
-        }
-        statusGroup.addView(statusDotView)
-        statusGroup.addView(timerTextView)
-
-        val spacer = View(this).apply {
-            layoutParams = LinearLayout.LayoutParams(0, 1, 1f)
-        }
-
-        val combinedPill = LinearLayout(this).apply {
-            orientation = LinearLayout.HORIZONTAL
-            gravity = Gravity.CENTER_VERTICAL
-            background = GradientDrawable().apply {
-                shape = GradientDrawable.RECTANGLE
-                cornerRadius = 14f * dp
-                setColor(Color.parseColor("#161616"))
-                setStroke((1f * dp).toInt().coerceAtLeast(1), Color.parseColor("#2B2B2B"))
-            }
-        }
-
-        enginePill = TextView(this).apply {
-            text = engineDisplayLabel(engineMode)
-            setTextColor(p.onSurface)
-            textSize = 11.5f
-            typeface = Typeface.MONOSPACE
-            setPadding(11.dp(), 5.dp(), 9.dp(), 5.dp())
-            setOnClickListener {
-                it.performHapticFeedback(HapticFeedbackConstants.CONTEXT_CLICK)
-                stopListening(autoInsert = false)
-                val next = cycleOverlayEngine()
-                text = engineDisplayLabel(next)
-                startListening()
-            }
-        }
-        val pillSep = View(this).apply {
-            setBackgroundColor(Color.parseColor("#2B2B2B"))
-            layoutParams = LinearLayout.LayoutParams((1f * dp).toInt().coerceAtLeast(1), 14.dp())
-        }
-        langPill = TextView(this).apply {
-            text = langShortCode(langCode)
-            setTextColor(p.onSurfaceVariant)
-            textSize = 11.5f
-            typeface = Typeface.MONOSPACE
-            setPadding(9.dp(), 5.dp(), 11.dp(), 5.dp())
-            setOnClickListener {
-                it.performHapticFeedback(HapticFeedbackConstants.CONTEXT_CLICK)
-                stopListening(autoInsert = false)
-                langCode = when (langCode) {
-                    "fa" -> "en"
-                    "en" -> ""
-                    else -> "fa"
-                }
-                val cur = store.loadSettings()
-                store.saveSettings(cur.copy(languageCode = langCode))
-                text = langShortCode(langCode)
-                startListening()
-            }
-        }
-        combinedPill.addView(enginePill)
-        combinedPill.addView(pillSep)
-        combinedPill.addView(langPill)
-
-        header.addView(statusGroup)
-        header.addView(spacer)
-        header.addView(combinedPill)
-        root.addView(header)
-
-        // Open matte canvas (zero nested box clutter!) + Nothing dot-matrix equalizer
-        val transcriptCard = LinearLayout(this).apply {
+        // 1) Floating Transcript Bubble (capped at 3 lines with smooth vertical scroll & top fade)
+        val transcriptBubble = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
+            elevation = 10f * dp
+            setPadding(14.dp(), 10.dp(), 14.dp(), 10.dp())
+            background = GradientDrawable().apply {
+                shape = GradientDrawable.RECTANGLE
+                cornerRadius = 20f * dp
+                setColor(p.cardBg)
+                setStroke((1f * dp).toInt().coerceAtLeast(1), p.cardBorder)
+            }
             layoutParams = LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT,
                 LinearLayout.LayoutParams.WRAP_CONTENT
             ).apply {
-                topMargin = 14.dp()
-                bottomMargin = 10.dp()
+                bottomMargin = 8.dp()
             }
         }
 
         transcriptTextView = TextView(this).apply {
             text = ""
-            hint = "Speak naturally…"
+            hint = "Listening…"
             setHintTextColor(p.onSurfaceVariant)
             setTextColor(p.onSurface)
-            textSize = 17f
-            setLineSpacing(5f * dp, 1.0f)
+            textSize = 15.5f
+            setLineSpacing(4f * dp, 1.0f)
             textDirection = View.TEXT_DIRECTION_ANY_RTL
-            // Fixed 3-line viewport eliminates ALL vertical layout shift while TinyASR streams!
-            setLines(3)
+            minLines = 1
+            maxLines = 3
+            maxHeight = 82.dp()
             movementMethod = ScrollingMovementMethod()
-            isVerticalScrollBarEnabled = false
+            isVerticalScrollBarEnabled = true
+            isVerticalFadingEdgeEnabled = true
+            setFadingEdgeLength(18.dp())
             layoutParams = LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT,
-                84.dp()
+                LinearLayout.LayoutParams.WRAP_CONTENT
             )
         }
-        transcriptCard.addView(transcriptTextView)
+        transcriptBubble.addView(transcriptTextView)
+        root.addView(transcriptBubble)
 
-        waveView = TelegramWaveBarsView(this, p.primary, barCount = 34).apply {
-            layoutParams = LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT,
-                24.dp()
-            ).apply {
-                topMargin = 8.dp()
-            }
-        }
-        transcriptCard.addView(waveView)
-        root.addView(transcriptCard)
-
-        // Subtle hairline divider between transcript canvas and action bar
-        val divider = View(this).apply {
-            setBackgroundColor(Color.parseColor("#1F1F1F"))
-            layoutParams = LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT,
-                (1f * dp).toInt().coerceAtLeast(1)
-            ).apply {
-                bottomMargin = 12.dp()
-            }
-        }
-        root.addView(divider)
-
-        // Calm Nothing × Telegram action bar: bare Close / Undo  |  Stop circle  |  crisp white Insert pill
-        val actions = LinearLayout(this).apply {
+        // 2) Slim Floating Pill Dock
+        val dock = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
+            elevation = 14f * dp
+            setPadding(8.dp(), 6.dp(), 8.dp(), 6.dp())
+            background = GradientDrawable().apply {
+                shape = GradientDrawable.RECTANGLE
+                cornerRadius = 28f * dp
+                setColor(p.cardBg)
+                setStroke((1f * dp).toInt().coerceAtLeast(1), p.cardBorder)
+            }
             layoutParams = LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT,
-                42.dp()
+                52.dp()
             )
         }
 
@@ -889,8 +784,8 @@ class VoxOverlayService : Service() {
             glyph = VectorGlyphView.Glyph.CLOSE,
             bg = Color.TRANSPARENT,
             fg = p.onSurfaceVariant,
-            sizePx = 40.dp(),
-            iconPx = 19.dp()
+            sizePx = 38.dp(),
+            iconPx = 17.dp()
         ).apply {
             setOnClickListener {
                 it.performHapticFeedback(HapticFeedbackConstants.CONTEXT_CLICK)
@@ -898,57 +793,60 @@ class VoxOverlayService : Service() {
             }
         }
 
-        val undoBtn = makeCircleIconBtn(
-            glyph = VectorGlyphView.Glyph.UNDO,
-            bg = Color.TRANSPARENT,
-            fg = p.onSurfaceVariant,
-            sizePx = 40.dp(),
-            iconPx = 20.dp()
-        ).apply {
-            layoutParams = LinearLayout.LayoutParams(40.dp(), 40.dp()).apply {
-                marginStart = 4.dp()
+        // Center clickable wave capsule (tap to pause/resume)
+        statusDotView = View(this).apply {
+            background = GradientDrawable().apply {
+                shape = GradientDrawable.OVAL
+                setColor(p.error)
             }
-            setOnClickListener {
-                it.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP)
-                if (currentPartial.isNotEmpty()) {
-                    currentPartial = ""
-                } else if (tinyCommittedText.isNotEmpty()) {
-                    val trimmed = tinyCommittedText.trimEnd()
-                    val lastSpace = trimmed.lastIndexOf(' ')
-                    tinyCommittedText = if (lastSpace > 0) trimmed.substring(0, lastSpace) else ""
-                } else if (segments.isNotEmpty()) {
-                    segments.removeAt(segments.lastIndex)
-                }
-                refreshTranscriptUi()
-            }
-            setOnLongClickListener {
-                it.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS)
-                segments.clear()
-                tinyCommittedText = ""
-                currentPartial = ""
-                refreshTranscriptUi()
-                Toast.makeText(this@VoxOverlayService, "Cleared", Toast.LENGTH_SHORT).show()
-                true
+            layoutParams = LinearLayout.LayoutParams(7.dp(), 7.dp()).apply {
+                marginEnd = 10.dp()
             }
         }
 
-        val glyph = VectorGlyphView(this, VectorGlyphView.Glyph.STOP, p.onErrorContainer).apply {
-            layoutParams = FrameLayout.LayoutParams(18.dp(), 18.dp()).apply {
-                gravity = Gravity.CENTER
+        waveView = TelegramWaveBarsView(this, p.primary, barCount = 14).apply {
+            layoutParams = LinearLayout.LayoutParams(0, 18.dp(), 1f)
+        }
+
+        timerTextView = TextView(this).apply {
+            text = "00:00"
+            setTextColor(p.onSurfaceVariant)
+            textSize = 12f
+            typeface = Typeface.MONOSPACE
+            letterSpacing = 0.06f
+            layoutParams = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.WRAP_CONTENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT
+            ).apply {
+                marginStart = 10.dp()
             }
         }
-        micToggleGlyph = glyph
+
+        val centerRow = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+            setPadding(12.dp(), 0, 12.dp(), 0)
+            layoutParams = FrameLayout.LayoutParams(
+                FrameLayout.LayoutParams.MATCH_PARENT,
+                FrameLayout.LayoutParams.MATCH_PARENT
+            )
+            addView(statusDotView)
+            addView(waveView)
+            addView(timerTextView)
+        }
+
+        micToggleGlyph = null
         micToggleBtn = FrameLayout(this).apply {
             background = GradientDrawable().apply {
                 shape = GradientDrawable.RECTANGLE
-                cornerRadius = 15f * dp
-                setColor(p.errorContainer)
+                cornerRadius = 20f * dp
+                setColor(p.innerBg)
             }
-            layoutParams = LinearLayout.LayoutParams(52.dp(), 44.dp()).apply {
-                marginStart = 8.dp()
-                marginEnd = 8.dp()
+            layoutParams = LinearLayout.LayoutParams(0, 38.dp(), 1f).apply {
+                marginStart = 6.dp()
+                marginEnd = 6.dp()
             }
-            addView(glyph)
+            addView(centerRow)
             setOnClickListener {
                 it.performHapticFeedback(HapticFeedbackConstants.CONTEXT_CLICK)
                 if (isListening) {
@@ -959,27 +857,21 @@ class VoxOverlayService : Service() {
             }
         }
 
-        insertBtnText = TextView(this).apply {
-            text = "Insert"
-            textSize = 14.5f
-            typeface = Typeface.DEFAULT_BOLD
-            setTextColor(p.onPrimary)
-        }
+        enginePill = null
+        langPill = null
+        insertBtnText = null
+
         val sendIcon = VectorGlyphView(this, VectorGlyphView.Glyph.SEND, p.onPrimary).apply {
-            layoutParams = LinearLayout.LayoutParams(18.dp(), 18.dp()).apply {
-                marginStart = 6.dp()
-            }
+            layoutParams = LinearLayout.LayoutParams(17.dp(), 17.dp())
         }
         insertBtn = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER
             background = GradientDrawable().apply {
-                shape = GradientDrawable.RECTANGLE
-                cornerRadius = 22f * dp
+                shape = GradientDrawable.OVAL
                 setColor(p.primary)
             }
-            layoutParams = LinearLayout.LayoutParams(0, 44.dp(), 1f)
-            addView(insertBtnText)
+            layoutParams = LinearLayout.LayoutParams(38.dp(), 38.dp())
             addView(sendIcon)
             setOnClickListener {
                 it.performHapticFeedback(HapticFeedbackConstants.CONTEXT_CLICK)
@@ -987,16 +879,15 @@ class VoxOverlayService : Service() {
             }
         }
 
-        actions.addView(closeBtn)
-        actions.addView(undoBtn)
-        actions.addView(micToggleBtn)
-        actions.addView(insertBtn)
-        root.addView(actions)
+        dock.addView(closeBtn)
+        dock.addView(micToggleBtn)
+        dock.addView(insertBtn)
+        root.addView(dock)
 
         // Dock precisely right above the visible soft keyboard!
         val kbHeight = VoxAccessibilityService.currentKeyboardHeightPx()
         val bottomOffset = if (kbHeight > 120) kbHeight + 10.dp() else 36.dp()
-        val sheetWidth = dm.widthPixels - 20.dp()
+        val sheetWidth = dm.widthPixels - 28.dp()
 
         val params = WindowManager.LayoutParams(
             sheetWidth,
@@ -1175,7 +1066,6 @@ class VoxOverlayService : Service() {
         if (cancelled) {
             stopListening(autoInsert = false)
             removeHoldPill()
-            Toast.makeText(this, "Cancelled", Toast.LENGTH_SHORT).show()
             return
         }
         if (engineMode != "live" && isListening) {
@@ -1236,12 +1126,9 @@ class VoxOverlayService : Service() {
 
     private fun insertTextCleanly(text: String) {
         val cm = getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-        cm.setPrimaryClip(ClipData.newPlainText("Yaz", text))
+        cm.setPrimaryClip(ClipData.newPlainText("Yazdum", text))
 
-        val inserted = VoxAccessibilityService.insertTextIntoFocusedField(text)
-        if (!inserted) {
-            Toast.makeText(this, "Copied to clipboard", Toast.LENGTH_SHORT).show()
-        }
+        VoxAccessibilityService.insertTextIntoFocusedField(text)
     }
 
     private fun startListening() {
@@ -1638,29 +1525,21 @@ class VoxOverlayService : Service() {
         val dotBg = statusDotView?.background as? GradientDrawable
         val dp = resources.displayMetrics.density
 
+        bg.cornerRadius = 20f * dp
         when {
             isListening -> {
-                micToggleGlyph?.setGlyph(VectorGlyphView.Glyph.STOP, p.onErrorContainer)
-                bg.setColor(p.errorContainer)
-                bg.cornerRadius = 15f * dp
+                bg.setColor(p.innerBg)
                 dotBg?.setColor(p.error)
-                insertBtnText?.text = "Insert"
             }
             isDecodingOffline -> {
-                micToggleGlyph?.setGlyph(VectorGlyphView.Glyph.MIC, p.onPrimaryContainer)
                 bg.setColor(p.primaryContainer)
-                bg.cornerRadius = 22f * dp
                 dotBg?.setColor(p.primary)
                 statusDotView?.alpha = 1f
-                insertBtnText?.text = "Working…"
             }
             else -> {
-                micToggleGlyph?.setGlyph(VectorGlyphView.Glyph.MIC, p.onPrimaryContainer)
-                bg.setColor(p.primaryContainer)
-                bg.cornerRadius = 22f * dp
+                bg.setColor(p.innerBg)
                 dotBg?.setColor(Color.parseColor("#34D399"))
                 statusDotView?.alpha = 1f
-                insertBtnText?.text = "Insert"
             }
         }
     }

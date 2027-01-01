@@ -18,6 +18,12 @@ pub struct AppSettings {
     pub groq_api_key: String,
 }
 
+fn recommended_cpu_threads() -> u32 {
+    std::thread::available_parallelism()
+        .map(|n| (n.get() / 2).clamp(2, 6) as u32)
+        .unwrap_or(4)
+}
+
 impl Default for AppSettings {
     fn default() -> Self {
         Self {
@@ -25,7 +31,7 @@ impl Default for AppSettings {
             selected_model_id: "tinyasr-fa".into(),
             language_code: "fa".into(),
             hotkey: "CommandOrControl+Shift+Space".into(),
-            num_threads: 4,
+            num_threads: recommended_cpu_threads(),
             auto_paste: true,
             auto_copy: true,
             theme_mode: "dark".into(),

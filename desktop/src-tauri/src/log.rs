@@ -11,12 +11,12 @@ pub fn init(path: PathBuf) {
         let _ = std::fs::create_dir_all(parent);
     }
     let _ = LOG_PATH.set(path);
-    line("===== Yaz Desktop started =====");
+    line("===== Yazdum Desktop started =====");
 }
 
 pub fn line(msg: &str) {
     let Some(path) = LOG_PATH.get() else {
-        eprintln!("[yaz] {msg}");
+        eprintln!("[yazdum] {msg}");
         return;
     };
     let _guard = LOG_LOCK.lock().ok();

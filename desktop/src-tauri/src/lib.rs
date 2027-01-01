@@ -522,7 +522,7 @@ pub fn run() {
                 log::line(&format!("[shortcut] registered: {initial_hotkey}"));
             }
 
-            let show_item = MenuItem::with_id(app, "show", "Show Yaz Menu", true, None::<&str>)?;
+            let show_item = MenuItem::with_id(app, "show", "Show Yazdum Menu", true, None::<&str>)?;
             let dictate_item =
                 MenuItem::with_id(app, "dictate", "Start / Stop Dictation", true, None::<&str>)?;
             let quit_item = MenuItem::with_id(app, "quit", "Quit", true, None::<&str>)?;
@@ -530,7 +530,7 @@ pub fn run() {
 
             let mut tray_builder = TrayIconBuilder::new()
                 .menu(&menu)
-                .tooltip("Yaz Desktop")
+                .tooltip("Yazdum Desktop")
                 .on_menu_event(|app, event| match event.id.as_ref() {
                     "show" => show_main_window(app),
                     "dictate" => handle_global_shortcut_trigger(app),
@@ -573,5 +573,5 @@ pub fn run() {
             finish_and_paste
         ])
         .run(tauri::generate_context!())
-        .expect("error while running Yaz Desktop");
+        .expect("error while running Yazdum Desktop");
 }

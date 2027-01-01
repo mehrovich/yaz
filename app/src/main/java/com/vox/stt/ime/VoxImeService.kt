@@ -52,7 +52,7 @@ class VoxImeService : InputMethodService() {
     private lateinit var modelManager: ModelManager
     private lateinit var liveEngine: LiveSpeechEngine
     private val audioEngine = AudioEngine()
-    private val whisperEngine = WhisperEngine()
+    private val whisperEngine get() = com.vox.stt.engine.EngineHolder.whisperEngine
 
     private var isListening = false
     private var isDecodingWhisper = false
@@ -87,13 +87,13 @@ class VoxImeService : InputMethodService() {
         val dp = resources.displayMetrics.density
         fun Int.dp() = (this * dp).toInt()
 
-        val bgColor = Color.parseColor("#11141B")
-        val surfaceHigh = Color.parseColor("#1E2430")
-        val surfaceChip = Color.parseColor("#273042")
-        val textPrimary = Color.parseColor("#E6ECF5")
-        val textSecondary = Color.parseColor("#9BA6BA")
-        val primaryAccent = Color.parseColor("#A8C7FA")
-        val onPrimary = Color.parseColor("#062E6F")
+        val bgColor = Color.parseColor("#06080D")
+        val surfaceHigh = Color.parseColor("#0E131D")
+        val surfaceChip = Color.parseColor("#141B29")
+        val textPrimary = Color.parseColor("#F8FAFC")
+        val textSecondary = Color.parseColor("#94A3B8")
+        val primaryAccent = Color.parseColor("#38BDF8")
+        val onPrimary = Color.parseColor("#031926")
 
         val root = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
@@ -310,7 +310,6 @@ class VoxImeService : InputMethodService() {
     override fun onDestroy() {
         stopListening()
         liveEngine.destroy()
-        scope.launch { whisperEngine.release() }
         scope.cancel()
         super.onDestroy()
     }
@@ -319,7 +318,7 @@ class VoxImeService : InputMethodService() {
         if (ContextCompat.checkSelfPermission(this, Manifest.permission.RECORD_AUDIO)
             != PackageManager.PERMISSION_GRANTED
         ) {
-            updateStatus("Open Vox app once to grant Mic permission")
+            updateStatus("Open Yazdum app once to grant Mic permission")
             return
         }
 

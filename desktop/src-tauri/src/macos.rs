@@ -149,10 +149,9 @@ fn frontmost_app_info() -> Option<(i32, String)> {
 /// reliably before pasting, even if the user clicks the overlay's ✓ button.
 pub fn capture_target_app() {
     let my_pid = std::process::id() as i32;
-    if let Some((pid, name)) = frontmost_app_info() {
+    if let Some((pid, _name)) = frontmost_app_info() {
         if pid != my_pid && pid > 0 {
             LAST_TARGET_PID.store(pid, Ordering::SeqCst);
-            crate::log::line(&format!("[focus] captured target app pid={pid} name='{name}'"));
         }
     }
 }
@@ -263,7 +262,7 @@ pub fn prompt_accessibility_if_needed() -> bool {
 pub fn send_cmd_v() -> Result<(), String> {
     if !prompt_accessibility_if_needed() {
         return Err(
-            "برای Paste خودکار، در System Settings → Privacy & Security → Accessibility تیک Yaz را فعال کنید. (متن در کلیپ‌بورد کپی شد)"
+            "برای Paste خودکار، در System Settings → Privacy & Security → Accessibility تیک Yazdum را فعال کنید. (متن در کلیپ‌بورد کپی شد)"
                 .into(),
         );
     }

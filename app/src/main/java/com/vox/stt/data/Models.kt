@@ -2,7 +2,6 @@ package com.vox.stt.data
 
 import android.content.Context
 import androidx.compose.runtime.Immutable
-import com.vox.stt.BuildConfig
 import org.json.JSONArray
 import org.json.JSONObject
 import java.io.File
@@ -191,18 +190,22 @@ data class TranscriptionItem(
     val language: String
 )
 
+fun recommendedCpuThreads(): Int {
+    val cores = Runtime.getRuntime().availableProcessors().coerceAtLeast(1)
+    return (cores / 2).coerceIn(2, 4)
+}
+
 @Immutable
 data class AppSettings(
     val engineMode: String = "whisper", // "live", "gemini", "groq", "whisper"
     val selectedModelId: String = "tinyasr-fa",
     val languageCode: String = "fa",
-    val numThreads: Int = 4,
+    val numThreads: Int = recommendedCpuThreads(),
     val provider: String = "cpu", // "cpu", "xnnpack", "nnapi"
     val phraseStreaming: Boolean = true,
     val autoCopy: Boolean = false,
     val useDynamicColor: Boolean = false,
     val themeMode: String = "system",
-    val analyticsEnabled: Boolean = BuildConfig.ANALYTICS_ENABLED_DEFAULT,
     val onboardingDone: Boolean = false,
     val geminiApiKey: String = "",
     val groqApiKey: String = ""
@@ -216,13 +219,12 @@ class LocalStore(context: Context) {
         engineMode = prefs.getString("engine_mode", "whisper") ?: "whisper",
         selectedModelId = prefs.getString("model_id", "tinyasr-fa") ?: "tinyasr-fa",
         languageCode = prefs.getString("lang_code", "fa") ?: "fa",
-        numThreads = prefs.getInt("num_threads", 4).coerceIn(1, 8),
+        numThreads = prefs.getInt("num_threads", recommendedCpuThreads()).coerceIn(1, 8),
         provider = prefs.getString("provider", "cpu") ?: "cpu",
         phraseStreaming = prefs.getBoolean("phrase_streaming", true),
         autoCopy = prefs.getBoolean("auto_copy", false),
         useDynamicColor = prefs.getBoolean("dynamic_color", false),
         themeMode = prefs.getString("theme_mode", "system") ?: "system",
-        analyticsEnabled = prefs.getBoolean("analytics_enabled", BuildConfig.ANALYTICS_ENABLED_DEFAULT),
         onboardingDone = prefs.getBoolean("onboarding_done", false),
         geminiApiKey = prefs.getString("gemini_api_key", "") ?: "",
         groqApiKey = prefs.getString("groq_api_key", "") ?: ""
@@ -239,7 +241,6 @@ class LocalStore(context: Context) {
             .putBoolean("auto_copy", settings.autoCopy)
             .putBoolean("dynamic_color", settings.useDynamicColor)
             .putString("theme_mode", settings.themeMode)
-            .putBoolean("analytics_enabled", settings.analyticsEnabled)
             .putBoolean("onboarding_done", settings.onboardingDone)
             .putString("gemini_api_key", settings.geminiApiKey)
             .putString("groq_api_key", settings.groqApiKey)

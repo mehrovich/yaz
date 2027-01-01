@@ -7,12 +7,12 @@
         android:icon="@drawable/ic_launcher"
         android:imeSubtypeLocale="fa_IR"
         android:imeSubtypeMode="voice"
-        android:label="Yaz Voice (فارسی)" />
+        android:label="Yazdum Voice (فارسی)" />
 
     <subtype
         android:icon="@drawable/ic_launcher"
         android:imeSubtypeLocale="en_US"
         android:imeSubtypeMode="voice"
-        android:label="Yaz Voice (English)" />
+        android:label="Yazdum Voice (English)" />
 
 </input-method>

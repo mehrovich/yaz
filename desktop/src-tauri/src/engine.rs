@@ -206,7 +206,6 @@ fn worker_loop(app: AppHandle, rx: mpsc::Receiver<WorkerCmd>) {
                 if apply_events(&events, &mut committed, &mut last_preview) {
                     let update =
                         TranscriptUpdate::from_parts("recording", committed.trim(), &last_preview);
-                    crate::log::line(&format!("[engine] transcript='{}'", update.full_text));
                     let _ = app.emit("dictation-update", update);
                 }
             }
@@ -217,7 +216,6 @@ fn worker_loop(app: AppHandle, rx: mpsc::Receiver<WorkerCmd>) {
                     last_preview.clear();
                 }
                 let update = TranscriptUpdate::from_parts("idle", committed.trim(), "");
-                crate::log::line(&format!("[engine] finish text='{}'", update.full_text));
                 let _ = app.emit("dictation-update", update.clone());
                 let _ = reply.send(Ok(update));
             }

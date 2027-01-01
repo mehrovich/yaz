@@ -49,7 +49,7 @@
         <service
             android:name=".overlay.VoxAccessibilityService"
             android:exported="true"
-            android:label="Yaz Floating Mic"
+            android:label="Yazdum Floating Mic"
             android:stopWithTask="false"
             android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
             <intent-filter>
@@ -63,7 +63,7 @@
         <service
             android:name=".ime.VoxImeService"
             android:exported="true"
-            android:label="Yaz Voice"
+            android:label="Yazdum Voice"
             android:permission="android.permission.BIND_INPUT_METHOD">
             <intent-filter>
                 <action android:name="android.view.InputMethod" />

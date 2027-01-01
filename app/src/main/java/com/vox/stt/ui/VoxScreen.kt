@@ -38,6 +38,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
@@ -60,6 +61,7 @@ import androidx.compose.material.icons.rounded.Settings
 import androidx.compose.material.icons.rounded.Share
 import androidx.compose.material.icons.rounded.Speed
 import androidx.compose.material.icons.rounded.Stop
+import androidx.compose.material.icons.rounded.VerifiedUser
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
@@ -95,11 +97,11 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.platform.LocalView
-import com.vox.stt.BuildConfig
 import com.vox.stt.R
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.PasswordVisualTransformation
@@ -534,23 +536,38 @@ fun VoxScreen(
                         when {
                             state.transcript.isNotEmpty() -> {
                                 val scrollState = rememberScrollState()
-                                LaunchedEffect(state.transcript) {
-                                    scrollState.animateScrollTo(scrollState.maxValue)
+                                LaunchedEffect(state.transcript, state.engineState) {
+                                    if (state.engineState == EngineState.RECORDING) {
+                                        scrollState.animateScrollTo(scrollState.maxValue)
+                                    }
                                 }
-                                SelectionContainer {
-                                    Text(
-                                        text = state.transcript,
-                                        style = MaterialTheme.typography.headlineSmall.copy(
-                                            fontSize = 22.sp,
-                                            lineHeight = 36.sp,
-                                            fontWeight = FontWeight.Normal,
-                                            textDirection = TextDirection.Content
-                                        ),
-                                        color = if (state.isPreviewText) {
-                                            colors.onSurface.copy(alpha = 0.68f)
-                                        } else {
-                                            colors.onSurface
-                                        },
+                                val textStyle = MaterialTheme.typography.headlineSmall.copy(
+                                    fontSize = 22.sp,
+                                    lineHeight = 36.sp,
+                                    fontWeight = FontWeight.Normal,
+                                    textDirection = TextDirection.Content,
+                                    color = if (state.isPreviewText) {
+                                        colors.onSurface.copy(alpha = 0.68f)
+                                    } else {
+                                        colors.onSurface
+                                    }
+                                )
+                                if (state.engineState == EngineState.RECORDING || state.engineState == EngineState.TRANSCRIBING) {
+                                    SelectionContainer {
+                                        Text(
+                                            text = state.transcript,
+                                            style = textStyle,
+                                            modifier = Modifier
+                                                .fillMaxSize()
+                                                .verticalScroll(scrollState)
+                                        )
+                                    }
+                                } else {
+                                    BasicTextField(
+                                        value = state.transcript,
+                                        onValueChange = { viewModel.updateTranscript(it) },
+                                        textStyle = textStyle,
+                                        cursorBrush = SolidColor(colors.primary),
                                         modifier = Modifier
                                             .fillMaxSize()
                                             .verticalScroll(scrollState)
@@ -618,12 +635,41 @@ fun VoxScreen(
                             state.history.isNotEmpty() -> {
                                 // Show recent dictations as sleek Telegram chat bubbles right on home!
                                 Column(modifier = Modifier.fillMaxSize()) {
-                                    Text(
-                                        text = stringResource(R.string.recent),
-                                        style = MaterialTheme.typography.labelMedium,
-                                        color = colors.onSurfaceVariant,
-                                        modifier = Modifier.padding(bottom = 8.dp)
-                                    )
+                                    Row(
+                                        modifier = Modifier
+                                            .fillMaxWidth()
+                                            .padding(bottom = 8.dp),
+                                        verticalAlignment = Alignment.CenterVertically,
+                                        horizontalArrangement = Arrangement.SpaceBetween
+                                    ) {
+                                        Text(
+                                            text = stringResource(R.string.recent),
+                                            style = MaterialTheme.typography.labelMedium,
+                                            color = colors.onSurfaceVariant
+                                        )
+                                        if (engineMode == "whisper") {
+                                            Row(
+                                                modifier = Modifier
+                                                    .clip(CircleShape)
+                                                    .background(colors.tertiaryContainer)
+                                                    .padding(horizontal = 8.dp, vertical = 3.dp),
+                                                verticalAlignment = Alignment.CenterVertically,
+                                                horizontalArrangement = Arrangement.spacedBy(4.dp)
+                                            ) {
+                                                Icon(
+                                                    Icons.Rounded.VerifiedUser,
+                                                    contentDescription = null,
+                                                    tint = colors.onTertiaryContainer,
+                                                    modifier = Modifier.size(12.dp)
+                                                )
+                                                Text(
+                                                    text = stringResource(R.string.privacy_offline_badge),
+                                                    style = MaterialTheme.typography.labelSmall,
+                                                    color = colors.onTertiaryContainer
+                                                )
+                                            }
+                                        }
+                                    }
                                     LazyColumn(
                                         verticalArrangement = Arrangement.spacedBy(8.dp),
                                         modifier = Modifier.fillMaxSize()
@@ -675,6 +721,29 @@ fun VoxScreen(
                                         style = MaterialTheme.typography.bodySmall,
                                         color = colors.onSurfaceVariant
                                     )
+                                    if (engineMode == "whisper") {
+                                        Spacer(Modifier.height(12.dp))
+                                        Row(
+                                            modifier = Modifier
+                                                .clip(CircleShape)
+                                                .background(colors.tertiaryContainer)
+                                                .padding(horizontal = 10.dp, vertical = 5.dp),
+                                            verticalAlignment = Alignment.CenterVertically,
+                                            horizontalArrangement = Arrangement.spacedBy(5.dp)
+                                        ) {
+                                            Icon(
+                                                Icons.Rounded.VerifiedUser,
+                                                contentDescription = null,
+                                                tint = colors.onTertiaryContainer,
+                                                modifier = Modifier.size(13.dp)
+                                            )
+                                            Text(
+                                                text = stringResource(R.string.privacy_offline_badge),
+                                                style = MaterialTheme.typography.labelSmall,
+                                                color = colors.onTertiaryContainer
+                                            )
+                                        }
+                                    }
                                 }
                             }
                         }
@@ -709,37 +778,67 @@ fun VoxScreen(
                                 icon = Icons.Rounded.ContentCopy,
                                 label = stringResource(R.string.action_copy),
                                 primary = true,
-                                modifier = Modifier.weight(1.2f),
+                                modifier = Modifier.weight(1.1f),
                                 onClick = {
                                     view.performHapticFeedback(HapticFeedbackConstants.CONTEXT_CLICK)
                                     viewModel.copyTextToClipboard(state.transcript)
                                 }
                             )
                             ActionPillButton(
-                                icon = Icons.Rounded.Share,
-                                label = stringResource(R.string.action_share),
+                                icon = Icons.Rounded.Mic,
+                                label = stringResource(R.string.action_continue),
                                 primary = false,
-                                modifier = Modifier.weight(1f),
+                                modifier = Modifier.weight(1.1f),
                                 onClick = {
-                                    val shareIntent = Intent(Intent.ACTION_SEND).apply {
-                                        type = "text/plain"
-                                        putExtra(Intent.EXTRA_TEXT, state.transcript)
+                                    view.performHapticFeedback(HapticFeedbackConstants.CONTEXT_CLICK)
+                                    if (!hasAudioPermission) {
+                                        onRequestPermission()
+                                    } else {
+                                        viewModel.toggleRecording(append = true)
                                     }
-                                    context.startActivity(Intent.createChooser(shareIntent, context.getString(R.string.action_share)))
                                 }
                             )
                             Surface(
                                 modifier = Modifier
                                     .size(44.dp)
                                     .clip(CircleShape)
-                                    .clickable { viewModel.clearTranscript() },
+                                    .clickable {
+                                        view.performHapticFeedback(HapticFeedbackConstants.CONTEXT_CLICK)
+                                        val shareIntent = Intent(Intent.ACTION_SEND).apply {
+                                            type = "text/plain"
+                                            putExtra(Intent.EXTRA_TEXT, state.transcript)
+                                        }
+                                        context.startActivity(
+                                            Intent.createChooser(shareIntent, context.getString(R.string.action_share))
+                                        )
+                                    },
+                                shape = CircleShape,
+                                color = colors.surfaceContainerHigh
+                            ) {
+                                Box(contentAlignment = Alignment.Center) {
+                                    Icon(
+                                        Icons.Rounded.Share,
+                                        contentDescription = stringResource(R.string.action_share),
+                                        tint = colors.onSurface,
+                                        modifier = Modifier.size(19.dp)
+                                    )
+                                }
+                            }
+                            Surface(
+                                modifier = Modifier
+                                    .size(44.dp)
+                                    .clip(CircleShape)
+                                    .clickable {
+                                        view.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK)
+                                        viewModel.clearTranscript()
+                                    },
                                 shape = CircleShape,
                                 color = colors.surfaceContainerHigh
                             ) {
                                 Box(contentAlignment = Alignment.Center) {
                                     Icon(
                                         Icons.Rounded.Add,
-                                        contentDescription = "New",
+                                        contentDescription = stringResource(R.string.action_new),
                                         tint = colors.onSurface,
                                         modifier = Modifier.size(20.dp)
                                     )
@@ -1684,16 +1783,6 @@ private fun SettingsSheetContent(
                     checked = state.settings.useDynamicColor,
                     onCheckedChange = { viewModel.setUseDynamicColor(it) }
                 )
-
-                if (BuildConfig.ANALYTICS_AVAILABLE) {
-                    InsetDivider()
-
-                    SettingInsetToggle(
-                        title = stringResource(R.string.settings_analytics),
-                        checked = state.settings.analyticsEnabled,
-                        onCheckedChange = { viewModel.setAnalyticsEnabled(it) }
-                    )
-                }
             }
         }
 

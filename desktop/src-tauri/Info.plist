@@ -3,6 +3,6 @@
 <plist version="1.0">
 <dict>
 	<key>NSMicrophoneUsageDescription</key>
-	<string>Yaz needs access to your microphone for offline Persian and English speech-to-text dictation.</string>
+	<string>Yazdum needs access to your microphone for offline Persian and English speech-to-text dictation.</string>
 </dict>
 </plist>

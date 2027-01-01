@@ -1,9 +1,9 @@
 import type { LanguageOption, ModelSpec } from "../types";
 
 export const APP_CONFIG = {
-  githubRepo: "sillvrman/yaz",
-  githubUrl: "https://github.com/sillvrman/yaz",
-  githubReleasesApi: "https://api.github.com/repos/sillvrman/yaz/releases/latest",
+  githubRepo: "mehrovich/yaz",
+  githubUrl: "https://github.com/mehrovich/yaz",
+  githubReleasesApi: "https://api.github.com/repos/mehrovich/yaz/releases/latest",
 } as const;
 
 export const MODEL_CATALOG: ModelSpec[] = [

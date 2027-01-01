@@ -3,26 +3,26 @@
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <!-- Crisp matte Nothing-style hairline ring matching the floating icon -->
+    <!-- Yazdum minimal obsidian ring -->
     <path
-        android:fillColor="#FF0E0E0E"
+        android:fillColor="#FF0E131D"
         android:pathData="M54,28a26,26 0,1 0,0 52a26,26 0,1 0,0 -52z"
-        android:strokeWidth="1.6"
-        android:strokeColor="#FF2E2E2E" />
-    <!-- Pure white symmetrical 5-bar soundwave emblem -->
+        android:strokeWidth="1.8"
+        android:strokeColor="#FF1E293B" />
+    <!-- Symmetrical 5-bar soundwave emblem with sky-cyan signature center -->
     <path
-        android:fillColor="#FFFFFFFF"
+        android:fillColor="#FF94A3B8"
         android:pathData="M37,49a2.8,2.8 0,0 1,2.8 2.8v4.4a2.8,2.8 0,0 1,-5.6 0v-4.4A2.8,2.8 0,0 1,37 49z" />
     <path
-        android:fillColor="#FFFFFFFF"
+        android:fillColor="#FFE2E8F0"
         android:pathData="M45.5,42a2.8,2.8 0,0 1,2.8 2.8v18.4a2.8,2.8 0,0 1,-5.6 0v-18.4A2.8,2.8 0,0 1,45.5 42z" />
     <path
-        android:fillColor="#FFFFFFFF"
+        android:fillColor="#FF38BDF8"
         android:pathData="M54,36a2.8,2.8 0,0 1,2.8 2.8v30.4a2.8,2.8 0,0 1,-5.6 0v-30.4A2.8,2.8 0,0 1,54 36z" />
     <path
-        android:fillColor="#FFFFFFFF"
+        android:fillColor="#FFE2E8F0"
         android:pathData="M62.5,43a2.8,2.8 0,0 1,2.8 2.8v16.4a2.8,2.8 0,0 1,-5.6 0v-16.4A2.8,2.8 0,0 1,62.5 43z" />
     <path
-        android:fillColor="#FFFFFFFF"
+        android:fillColor="#FF94A3B8"
         android:pathData="M71,49a2.8,2.8 0,0 1,2.8 2.8v4.4a2.8,2.8 0,0 1,-5.6 0v-4.4A2.8,2.8 0,0 1,71 49z" />
 </vector>
