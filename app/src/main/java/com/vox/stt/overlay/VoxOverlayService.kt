@@ -321,7 +321,7 @@ class VoxOverlayService : Service() {
 
     private fun syncSettings() {
         val s = store.loadSettings()
-        engineMode = s.engineMode
+        engineMode = "whisper"
         langCode = s.languageCode.ifEmpty { "fa" }
     }
 

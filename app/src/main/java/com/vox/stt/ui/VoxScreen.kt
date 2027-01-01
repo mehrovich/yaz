@@ -226,77 +226,16 @@ fun VoxScreen(
                     StatusBadge(engineState = state.engineState)
                 }
 
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    // Quick Settings gear
-                    HeaderCircleButton(
-                        icon = Icons.Rounded.PictureInPictureAlt,
-                        contentDescription = "Floating Mic",
-                        active = bubblePinned,
-                        onClick = {
-                            view.performHapticFeedback(HapticFeedbackConstants.CONTEXT_CLICK)
-                            if (!Settings.canDrawOverlays(context)) {
-                                context.startActivity(
-                                    Intent(
-                                        Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
-                                        Uri.parse("package:${context.packageName}")
-                                    )
-                                )
-                            } else if (bubblePinned) {
-                                bubblePinned = false
-                                context.startService(
-                                    Intent(context, VoxOverlayService::class.java).apply {
-                                        action = VoxOverlayService.ACTION_HIDE_ALL
-                                    }
-                                )
-                                viewModel.showToast(
-                                    if (VoxAccessibilityService.isRunning) {
-                                        context.getString(R.string.toast_auto_mode)
-                                    } else {
-                                        context.getString(R.string.toast_mic_hidden)
-                                    }
-                                )
-                            } else {
-                                bubblePinned = true
-                                context.startForegroundService(
-                                    Intent(context, VoxOverlayService::class.java).apply {
-                                        action = VoxOverlayService.ACTION_SHOW_ALWAYS
-                                    }
-                                )
-                                viewModel.showToast(context.getString(R.string.toast_mic_pinned))
-                            }
-                        }
-                    )
-                    HeaderCircleButton(
-                        icon = Icons.Rounded.Settings,
-                        contentDescription = "Settings",
-                        active = false,
-                        onClick = {
-                            view.performHapticFeedback(HapticFeedbackConstants.CONTEXT_CLICK)
-                            showSettingsSheet = true
-                        }
-                    )
-                }
-            }
-
-            Spacer(Modifier.height(12.dp))
-
-            // ==================== iOS SEGMENTED ENGINE SWITCHER ====================
-            // Switch directly between Live, Offline (TinyFA / Whisper), and Cloud with ONE tap!
-            EngineSegmentedControl(
-                activeMode = engineMode,
-                offlineShortName = activeModel.shortName,
-                hasCloudKey = state.settings.geminiApiKey.isNotBlank() || state.settings.groqApiKey.isNotBlank(),
-                onSelectMode = { target ->
-                    view.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK)
-                    when (target) {
-                        "cloud" -> {
-                            val mode = if (state.settings.groqApiKey.isNotBlank()) "groq" else "gemini"
-                            viewModel.setEngineMode(mode)
-                        }
-                        else -> viewModel.setEngineMode(target)
+                HeaderCircleButton(
+                    icon = Icons.Rounded.Settings,
+                    contentDescription = "Settings",
+                    active = false,
+                    onClick = {
+                        view.performHapticFeedback(HapticFeedbackConstants.CONTEXT_CLICK)
+                        showSettingsSheet = true
                     }
-                }
-            )
+                )
+            }
 
             // Actionable Auto-Mic banner (only shown when Accessibility isn't enabled yet)
             AnimatedVisibility(visible = !hasOverlay || !hasA11y) {
@@ -1406,221 +1345,38 @@ private fun SettingsSheetContent(
             )
         }
 
-        // Segmented Engine Tabs (NO heavy AnimatedContent = zero lag!)
-        item(key = "engine_tabs") {
-            val liveTab = stringResource(R.string.engine_live)
-            val offlineTab = stringResource(R.string.engine_offline)
-            val tabs = remember(liveTab, offlineTab) {
-                listOf("live" to liveTab, "whisper" to offlineTab, "gemini" to "Gemini", "groq" to "Groq")
-            }
-            Surface(
-                shape = RoundedCornerShape(12.dp),
-                color = colors.surfaceContainerLow
-            ) {
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(3.dp),
-                    horizontalArrangement = Arrangement.spacedBy(3.dp)
-                ) {
-                    tabs.forEach { (id, label) ->
-                        val selected = state.settings.engineMode == id
-                        Box(
-                            modifier = Modifier
-                                .weight(1f)
-                                .height(34.dp)
-                                .clip(RoundedCornerShape(9.dp))
-                                .background(if (selected) colors.surfaceContainerHigh else Color.Transparent)
-                                .clickable { viewModel.setEngineMode(id) },
-                            contentAlignment = Alignment.Center
-                        ) {
-                            Text(
-                                text = label,
-                                style = MaterialTheme.typography.labelMedium,
-                                color = if (selected) colors.primary else colors.onSurfaceVariant
-                            )
-                        }
-                    }
-                }
-            }
+        item(key = "models_label") {
+            SectionLabel(stringResource(R.string.settings_section_models))
         }
-
-        // Engine-specific inset grouped content
-        when (state.settings.engineMode) {
-            "live" -> {
-                item(key = "live_info") {
-                    InsetGroup {
-                        Row(
-                            modifier = Modifier.padding(14.dp),
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            Icon(Icons.Rounded.Bolt, null, tint = colors.primary, modifier = Modifier.size(22.dp))
-                            Spacer(Modifier.width(12.dp))
-                            Column {
-                                Text(stringResource(R.string.settings_live_title), style = MaterialTheme.typography.titleSmall, color = colors.onSurface)
-                                Text(
-                                    stringResource(R.string.settings_live_desc),
-                                    style = MaterialTheme.typography.bodySmall,
-                                    color = colors.onSurfaceVariant
-                                )
-                            }
-                        }
+        item(key = "models_group") {
+            InsetGroup {
+                ModelCatalog.models.forEachIndexed { idx, spec ->
+                    if (idx > 0) {
+                        HorizontalDivider(
+                            color = colors.outlineVariant.copy(alpha = 0.5f),
+                            thickness = 0.5.dp,
+                            modifier = Modifier.padding(start = 14.dp)
+                        )
                     }
-                }
-            }
-            "gemini" -> {
-                item(key = "gemini_card") {
-                    var keyInput by remember(state.settings.geminiApiKey) { mutableStateOf(state.settings.geminiApiKey) }
-                    InsetGroup {
-                        Column(modifier = Modifier.padding(14.dp)) {
-                            Row(verticalAlignment = Alignment.CenterVertically) {
-                                Icon(Icons.Rounded.AutoAwesome, null, tint = colors.primary, modifier = Modifier.size(20.dp))
-                                Spacer(Modifier.width(8.dp))
-                                Text(stringResource(R.string.settings_gemini_title), style = MaterialTheme.typography.titleSmall, color = colors.onSurface)
+                    val isInstalled = spec.id in state.installedModels
+                    val isSelected = state.settings.selectedModelId == spec.id
+                    val dl = state.downloadState?.takeIf { it.modelId == spec.id }
+                    ModelInsetRow(
+                        spec = spec,
+                        isInstalled = isInstalled,
+                        isSelected = isSelected,
+                        downloadProgress = dl?.progress,
+                        downloadStatus = dl?.statusText,
+                        onSelect = {
+                            if (isInstalled) {
+                                viewModel.selectModel(spec.id)
+                                onClose()
                             }
-                            Spacer(Modifier.height(10.dp))
-                            OutlinedTextField(
-                                value = keyInput,
-                                onValueChange = { keyInput = it },
-                                label = { Text("API Key (AIza…)") },
-                                singleLine = true,
-                                visualTransformation = PasswordVisualTransformation(),
-                                shape = RoundedCornerShape(12.dp),
-                                modifier = Modifier.fillMaxWidth()
-                            )
-                            Spacer(Modifier.height(10.dp))
-                            Row(
-                                modifier = Modifier.fillMaxWidth(),
-                                verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.SpaceBetween
-                            ) {
-                                Text(
-                                    text = when {
-                                        state.isVerifyingGemini -> stringResource(R.string.settings_verifying)
-                                        state.activeGeminiModel != null -> "✓ ${state.activeGeminiModel}"
-                                        state.settings.geminiApiKey.isNotBlank() -> stringResource(R.string.settings_key_saved)
-                                        else -> "aistudio.google.com"
-                                    },
-                                    style = MaterialTheme.typography.labelSmall,
-                                    color = if (state.activeGeminiModel != null) colors.tertiary else colors.onSurfaceVariant
-                                )
-                                TextButton(
-                                    enabled = !state.isVerifyingGemini,
-                                    onClick = { viewModel.saveGeminiApiKey(keyInput) }
-                                ) {
-                                    Text(stringResource(R.string.action_save), color = colors.primary)
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-            "groq" -> {
-                item(key = "groq_card") {
-                    var keyInput by remember(state.settings.groqApiKey) { mutableStateOf(state.settings.groqApiKey) }
-                    InsetGroup {
-                        Column(modifier = Modifier.padding(14.dp)) {
-                            Row(verticalAlignment = Alignment.CenterVertically) {
-                                Icon(Icons.Rounded.Bolt, null, tint = colors.primary, modifier = Modifier.size(20.dp))
-                                Spacer(Modifier.width(8.dp))
-                                Text("Groq Whisper Turbo", style = MaterialTheme.typography.titleSmall, color = colors.onSurface)
-                            }
-                            Spacer(Modifier.height(10.dp))
-                            OutlinedTextField(
-                                value = keyInput,
-                                onValueChange = { keyInput = it },
-                                label = { Text("API Key (gsk_…)") },
-                                singleLine = true,
-                                visualTransformation = PasswordVisualTransformation(),
-                                shape = RoundedCornerShape(12.dp),
-                                modifier = Modifier.fillMaxWidth()
-                            )
-                            Spacer(Modifier.height(10.dp))
-                            Row(
-                                modifier = Modifier.fillMaxWidth(),
-                                verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.SpaceBetween
-                            ) {
-                                Text(
-                                    text = if (state.settings.groqApiKey.isNotBlank()) "✓ ${stringResource(R.string.settings_key_saved)}" else "console.groq.com",
-                                    style = MaterialTheme.typography.labelSmall,
-                                    color = if (state.settings.groqApiKey.isNotBlank()) colors.tertiary else colors.onSurfaceVariant
-                                )
-                                TextButton(onClick = { viewModel.saveGroqApiKey(keyInput) }) {
-                                    Text(stringResource(R.string.action_save), color = colors.primary)
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-            else -> {
-                item(key = "models_label") {
-                    SectionLabel(stringResource(R.string.settings_section_models))
-                }
-                item(key = "models_group") {
-                    InsetGroup {
-                        ModelCatalog.models.forEachIndexed { idx, spec ->
-                            if (idx > 0) {
-                                HorizontalDivider(
-                                    color = colors.outlineVariant.copy(alpha = 0.5f),
-                                    thickness = 0.5.dp,
-                                    modifier = Modifier.padding(start = 14.dp)
-                                )
-                            }
-                            val isInstalled = spec.id in state.installedModels
-                            val isSelected = state.settings.selectedModelId == spec.id
-                            val dl = state.downloadState?.takeIf { it.modelId == spec.id }
-                            ModelInsetRow(
-                                spec = spec,
-                                isInstalled = isInstalled,
-                                isSelected = isSelected,
-                                downloadProgress = dl?.progress,
-                                downloadStatus = dl?.statusText,
-                                onSelect = {
-                                    if (isInstalled) {
-                                        viewModel.selectModel(spec.id)
-                                        onClose()
-                                    }
-                                },
-                                onDownload = { viewModel.downloadModel(spec) },
-                                onCancelDownload = { viewModel.cancelDownload() },
-                                onDelete = { viewModel.deleteModel(spec) }
-                            )
-                        }
-                    }
-                }
-                item(key = "threads_group") {
-                    InsetGroup {
-                        Column(modifier = Modifier.padding(14.dp)) {
-                            Row(verticalAlignment = Alignment.CenterVertically) {
-                                Icon(Icons.Rounded.Memory, null, tint = colors.primary, modifier = Modifier.size(18.dp))
-                                Spacer(Modifier.width(8.dp))
-                                Text(stringResource(R.string.settings_cpu_threads), style = MaterialTheme.typography.titleSmall, color = colors.onSurface)
-                            }
-                            Spacer(Modifier.height(10.dp))
-                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                listOf(2, 4, 6, 8).forEach { count ->
-                                    val selected = state.settings.numThreads == count
-                                    Box(
-                                        modifier = Modifier
-                                            .weight(1f)
-                                            .height(34.dp)
-                                            .clip(RoundedCornerShape(10.dp))
-                                            .background(if (selected) colors.primary else colors.surfaceContainerHigh)
-                                            .clickable { viewModel.setThreads(count) },
-                                        contentAlignment = Alignment.Center
-                                    ) {
-                                        Text(
-                                            text = "$count",
-                                            style = MaterialTheme.typography.labelLarge,
-                                            color = if (selected) colors.onPrimary else colors.onSurface
-                                        )
-                                    }
-                                }
-                            }
-                        }
-                    }
+                        },
+                        onDownload = { viewModel.downloadModel(spec) },
+                        onCancelDownload = { viewModel.cancelDownload() },
+                        onDelete = { viewModel.deleteModel(spec) }
+                    )
                 }
             }
         }
@@ -1630,54 +1386,57 @@ private fun SettingsSheetContent(
             SectionLabel(stringResource(R.string.settings_section_general))
         }
         item(key = "general_group") {
+            val pm = remember { ctx.getSystemService(android.os.PowerManager::class.java) }
+            val ignoringBattery = remember { pm?.isIgnoringBatteryOptimizations(ctx.packageName) == true }
+            val showFloatingRow = !hasOverlay || !hasA11y
+            val showBatteryRow = !ignoringBattery
+
             InsetGroup {
-                // Floating mic row
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .clickable {
-                            if (!hasOverlay) {
-                                ctx.startActivity(
-                                    Intent(
-                                        Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
-                                        Uri.parse("package:${ctx.packageName}")
+                var needsDivider = false
+
+                if (showFloatingRow) {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clickable {
+                                if (!hasOverlay) {
+                                    ctx.startActivity(
+                                        Intent(
+                                            Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
+                                            Uri.parse("package:${ctx.packageName}")
+                                        )
                                     )
-                                )
-                            } else if (!hasA11y) {
-                                ctx.startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))
-                            } else {
-                                onClose()
+                                } else {
+                                    ctx.startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))
+                                }
                             }
+                            .padding(horizontal = 14.dp, vertical = 12.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(stringResource(R.string.settings_floating_mic), style = MaterialTheme.typography.titleSmall, color = colors.onSurface)
+                            Text(
+                                text = stringResource(R.string.settings_floating_tap),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = colors.onSurfaceVariant
+                            )
                         }
-                        .padding(horizontal = 14.dp, vertical = 12.dp),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Column(modifier = Modifier.weight(1f)) {
-                        Text(stringResource(R.string.settings_floating_mic), style = MaterialTheme.typography.titleSmall, color = colors.onSurface)
-                        Text(
-                            text = if (hasOverlay && hasA11y) stringResource(R.string.settings_floating_auto) else stringResource(R.string.settings_floating_tap),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = if (hasOverlay && hasA11y) colors.tertiary else colors.onSurfaceVariant
+                        Icon(
+                            Icons.AutoMirrored.Rounded.KeyboardArrowRight,
+                            contentDescription = null,
+                            tint = colors.onSurfaceVariant,
+                            modifier = Modifier.size(18.dp)
                         )
                     }
-                    Icon(
-                        Icons.AutoMirrored.Rounded.KeyboardArrowRight,
-                        contentDescription = null,
-                        tint = colors.onSurfaceVariant,
-                        modifier = Modifier.size(18.dp)
-                    )
+                    needsDivider = true
                 }
 
-                InsetDivider()
-
-                // Unrestricted Battery row (prevents Samsung/Android from killing Auto-Mic)
-                val pm = remember { ctx.getSystemService(android.os.PowerManager::class.java) }
-                val ignoringBattery = remember { pm?.isIgnoringBatteryOptimizations(ctx.packageName) == true }
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .clickable {
-                            if (!ignoringBattery) {
+                if (showBatteryRow) {
+                    if (needsDivider) InsetDivider()
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clickable {
                                 runCatching {
                                     ctx.startActivity(
                                         Intent(
@@ -1687,28 +1446,29 @@ private fun SettingsSheetContent(
                                     )
                                 }
                             }
+                            .padding(horizontal = 14.dp, vertical = 12.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(stringResource(R.string.settings_battery), style = MaterialTheme.typography.titleSmall, color = colors.onSurface)
+                            Text(
+                                text = stringResource(R.string.settings_battery_tap),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = colors.onSurfaceVariant
+                            )
                         }
-                        .padding(horizontal = 14.dp, vertical = 12.dp),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Column(modifier = Modifier.weight(1f)) {
-                        Text(stringResource(R.string.settings_battery), style = MaterialTheme.typography.titleSmall, color = colors.onSurface)
-                        Text(
-                            text = if (ignoringBattery) stringResource(R.string.settings_battery_ok) else stringResource(R.string.settings_battery_tap),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = if (ignoringBattery) colors.tertiary else colors.onSurfaceVariant
+                        Icon(
+                            Icons.AutoMirrored.Rounded.KeyboardArrowRight,
+                            contentDescription = null,
+                            tint = colors.onSurfaceVariant,
+                            modifier = Modifier.size(18.dp)
                         )
                     }
-                    Icon(
-                        Icons.AutoMirrored.Rounded.KeyboardArrowRight,
-                        contentDescription = null,
-                        tint = colors.onSurfaceVariant,
-                        modifier = Modifier.size(18.dp)
-                    )
+                    needsDivider = true
                 }
 
                 if (VoxAccessibilityService.isXiaomiFamily()) {
-                    InsetDivider()
+                    if (needsDivider) InsetDivider()
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
@@ -1731,9 +1491,10 @@ private fun SettingsSheetContent(
                             modifier = Modifier.size(18.dp)
                         )
                     }
+                    needsDivider = true
                 }
 
-                InsetDivider()
+                if (needsDivider) InsetDivider()
 
                 // Theme segmented selector inside group
                 Row(
@@ -1774,14 +1535,6 @@ private fun SettingsSheetContent(
                     title = stringResource(R.string.settings_auto_copy),
                     checked = state.settings.autoCopy,
                     onCheckedChange = { viewModel.setAutoCopy(it) }
-                )
-
-                InsetDivider()
-
-                SettingInsetToggle(
-                    title = stringResource(R.string.settings_dynamic_color),
-                    checked = state.settings.useDynamicColor,
-                    onCheckedChange = { viewModel.setUseDynamicColor(it) }
                 )
             }
         }

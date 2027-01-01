@@ -142,20 +142,13 @@ class VoxViewModel(application: Application) : AndroidViewModel(application) {
             savedSettings.selectedModelId in installed -> savedSettings.selectedModelId
             "tinyasr-fa" in installed -> "tinyasr-fa"
             "tinyasr-en-fa" in installed -> "tinyasr-en-fa"
-            "whisper-turbo" in installed -> "whisper-turbo"
-            "whisper-small" in installed -> "whisper-small"
             installed.isNotEmpty() -> installed.first()
-            else -> savedSettings.selectedModelId
-        }
-        val effectiveEngine = when (savedSettings.engineMode) {
-            "live" -> if (liveEngine.isAvailable) "live" else "whisper"
-            "gemini" -> "gemini"
-            "groq" -> "groq"
-            else -> "whisper"
+            else -> "tinyasr-fa"
         }
         val settings = savedSettings.copy(
-            engineMode = effectiveEngine,
-            selectedModelId = effectiveModelId
+            engineMode = "whisper",
+            selectedModelId = effectiveModelId,
+            useDynamicColor = false
         )
         store.saveSettings(settings)
 

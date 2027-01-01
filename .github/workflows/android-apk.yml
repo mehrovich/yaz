@@ -39,20 +39,29 @@ jobs:
           find app/build/outputs/apk/full/release -name "*.apk" -exec cp {} release-apks/ \;
           ls -lh release-apks/
 
+      - name: Read app version
+        id: app_version
+        run: |
+          VERSION=$(grep -oP 'versionName\s*=\s*"\K[^"]+' app/build.gradle.kts)
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "Building Yazdum v$VERSION"
+
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
-          name: yazdum-android-apk
+          name: yazdum-v${{ steps.app_version.outputs.version }}-apk
           path: release-apks/*.apk
           retention-days: 30
 
       - name: Create or update GitHub Release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: yazdum-latest
-          name: Yazdum Latest APK
+          tag_name: v${{ steps.app_version.outputs.version }}
+          name: Yazdum v${{ steps.app_version.outputs.version }}
           body: |
-            Automated build of **Yazdum** (100% privacy-first, zero tracking, minimal Floating Slim Dock).
-            Download the universal or arm64-v8a APK below.
+            **Yazdum v${{ steps.app_version.outputs.version }}** — 100% offline, zero-tracking Persian & English Speech-to-Text.
+            - Streamlined minimal UI & Settings (100% offline models only)
+            - Floating Slim Dock with capped-height auto-scrolling transcript
+            - Shared native engine singleton & auto CPU threads
           files: release-apks/*.apk
           make_latest: true

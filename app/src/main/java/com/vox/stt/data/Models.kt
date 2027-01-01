@@ -85,58 +85,6 @@ object ModelCatalog {
             decoderFile = "",
             tokensFile = "tokens.txt",
             baseUrl = "https://huggingface.co/PersianML/Shenava-Koochik-v1.0-sherpa-onnx/resolve/main"
-        ),
-        WhisperModelSpec(
-            id = "whisper-turbo-persian",
-            displayName = "Whisper Turbo Persian",
-            shortName = "TurboFA",
-            badge = "BEST FA",
-            description = "givia v6 fine-tune · Colloquial Persian + built-in punctuation",
-            approxSizeMb = 990,
-            arch = ModelArch.WHISPER,
-            encoderFile = "persian-turbo-encoder.int8.onnx",
-            decoderFile = "persian-turbo-decoder.int8.onnx",
-            tokensFile = "persian-turbo-tokens.txt",
-            baseUrl = ""
-        ),
-        WhisperModelSpec(
-            id = "whisper-turbo",
-            displayName = "Whisper Turbo",
-            shortName = "Turbo",
-            badge = "PRO",
-            description = "Multilingual high accuracy · Heavy on mobile CPU",
-            approxSizeMb = 1010,
-            arch = ModelArch.WHISPER,
-            encoderFile = "turbo-encoder.int8.onnx",
-            decoderFile = "turbo-decoder.int8.onnx",
-            tokensFile = "turbo-tokens.txt",
-            baseUrl = "https://huggingface.co/csukuangfj/sherpa-onnx-whisper-turbo/resolve/main"
-        ),
-        WhisperModelSpec(
-            id = "whisper-small",
-            displayName = "Whisper Small",
-            shortName = "Small",
-            badge = "BALANCED",
-            description = "3.5x faster than Turbo · Multilingual",
-            approxSizeMb = 250,
-            arch = ModelArch.WHISPER,
-            encoderFile = "small-encoder.int8.onnx",
-            decoderFile = "small-decoder.int8.onnx",
-            tokensFile = "small-tokens.txt",
-            baseUrl = "https://huggingface.co/csukuangfj/sherpa-onnx-whisper-small/resolve/main"
-        ),
-        WhisperModelSpec(
-            id = "whisper-base",
-            displayName = "Whisper Base",
-            shortName = "Base",
-            badge = "FAST",
-            description = "Sub-second speed · Best for English",
-            approxSizeMb = 160,
-            arch = ModelArch.WHISPER,
-            encoderFile = "base-encoder.int8.onnx",
-            decoderFile = "base-decoder.int8.onnx",
-            tokensFile = "base-tokens.txt",
-            baseUrl = "https://huggingface.co/csukuangfj/sherpa-onnx-whisper-base/resolve/main"
         )
     )
 

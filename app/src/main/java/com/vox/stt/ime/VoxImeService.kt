@@ -79,7 +79,7 @@ class VoxImeService : InputMethodService() {
     private fun syncSettings() {
         val s = store.loadSettings()
         langCode = s.languageCode.ifEmpty { "fa" }
-        useLiveEngine = s.engineMode != "whisper"
+        useLiveEngine = false
     }
 
     override fun onCreateInputView(): View {
