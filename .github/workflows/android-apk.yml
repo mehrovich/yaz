@@ -59,9 +59,30 @@ jobs:
           tag_name: v${{ steps.app_version.outputs.version }}
           name: Yazdum v${{ steps.app_version.outputs.version }}
           body: |
-            **Yazdum v${{ steps.app_version.outputs.version }}** — 100% offline, zero-tracking Persian & English Speech-to-Text.
-            - Streamlined minimal UI & Settings (100% offline models only)
-            - Floating Slim Dock with capped-height auto-scrolling transcript
-            - Shared native engine singleton & auto CPU threads
+            **Yazdum v${{ steps.app_version.outputs.version }}** — اپلیکیشن تبدیل گفتار به متن فارسی و انگلیسی، **۱۰۰٪ آفلاین** و بدون هیچ‌گونه ردیابی.
+
+            ---
+
+            ### 📱 کدام فایل را دانلود کنم؟ (راهنمای ساده)
+
+            - ⭐ **`app-full-arm64-v8a-release.apk`** *(پیشنهادی — مناسب تقریباً همه گوشی‌ها)*
+              مخصوص ۹۵٪ گوشی‌های اندرویدی امروزی (سامسونگ، شیائومی، پوکو، ردمی، پیکسل، آنر و…). حجم کم (~۱۵ مگابایت). **اول این نسخه را امتحان کنید.**
+
+            - 📦 **`app-full-universal-release.apk`** *(اگر مطمئن نیستید)*
+              روی **هر گوشی اندرویدی** نصب می‌شود، فقط حجمش بیشتر است (~۵۵ مگابایت).
+
+            - 📱 **`app-full-armeabi-v7a-release.apk`** *(گوشی‌های قدیمی‌تر)*
+              فقط اگر گوشی قدیمی یا ۳۲ بیتی دارید و فایل اول روی گوشی شما نصب نشد، این نسخه را دانلود کنید.
+
+            - 💻 **`app-full-x86_64-release.apk` و `app-full-x86-release.apk`** *(مخصوص موبایل نیست)*
+              فقط برای شبیه‌سازهای اندروید روی کامپیوتر (مثل BlueStacks و Emulator) کاربرد دارند.
+
+            ---
+
+            ### Which APK should I download?
+            - **`arm64-v8a`** *(Recommended)* — For almost all modern Android phones (2018+). Smallest & fastest (~15 MB).
+            - **`universal`** — Works on any Android phone if you are unsure (~55 MB).
+            - **`armeabi-v7a`** — For older 32-bit Android phones only.
+            - **`x86` / `x86_64`** — For PC Android emulators only (not phones).
           files: release-apks/*.apk
           make_latest: true
