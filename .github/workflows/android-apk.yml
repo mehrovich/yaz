@@ -74,15 +74,11 @@ jobs:
             - 📱 **`app-full-armeabi-v7a-release.apk`** *(گوشی‌های قدیمی‌تر)*
               فقط اگر گوشی قدیمی یا ۳۲ بیتی دارید و فایل اول روی گوشی شما نصب نشد، این نسخه را دانلود کنید.
 
-            - 💻 **`app-full-x86_64-release.apk` و `app-full-x86-release.apk`** *(مخصوص موبایل نیست)*
-              فقط برای شبیه‌سازهای اندروید روی کامپیوتر (مثل BlueStacks و Emulator) کاربرد دارند.
-
             ---
 
             ### Which APK should I download?
             - **`arm64-v8a`** *(Recommended)* — For almost all modern Android phones (2018+). Smallest & fastest (~15 MB).
-            - **`universal`** — Works on any Android phone if you are unsure (~55 MB).
+            - **`universal`** — Works on any Android phone if you are unsure.
             - **`armeabi-v7a`** — For older 32-bit Android phones only.
-            - **`x86` / `x86_64`** — For PC Android emulators only (not phones).
           files: release-apks/*.apk
           make_latest: true
